@@ -12,5 +12,3 @@
 45:11 Contoh entry & keputusan trade
 48:11 Setup FVG reversal
 57:45 Fibo untuk target TP
-60:30 Pengumuman: rebate brokerage
-65:34 Penutup
