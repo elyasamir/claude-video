@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ms" data-resolution="landscape" data-composition-variables='[{"id":"title","type":"string","label":"Title","default":"Asas Candlestick"},{"id":"sub","type":"string","label":"Sub","default":"Kelas Trading FCPO"}]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@500;600;700;800&display=block" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #060b1a; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; font-family: Inter, Arial, sans-serif; color: #fff;
+        background: radial-gradient(1200px 700px at 75% 20%, #1a2c63 0%, rgba(26,44,99,0) 60%), linear-gradient(180deg, #0c1733, #060b1a); }
+      #grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px); background-size: 60px 60px; }
+      #candles { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+      #kick { position: absolute; left: 160px; top: 330px; display: inline-flex; align-items: center; gap: 14px; padding: 10px 24px; background: #facc15; color: #111;
+        font-family: Oswald, Arial, sans-serif; font-weight: 700; font-size: 40px; letter-spacing: 0.1em; opacity: 0; }
+      #title { position: absolute; left: 160px; top: 410px; font-family: Oswald, Arial, sans-serif; font-weight: 700; font-size: 170px; line-height: 1; opacity: 0; }
+      #title span { color: #facc15; }
+      #sub { position: absolute; left: 164px; top: 610px; font-size: 48px; font-weight: 700; color: #9fb0d4; opacity: 0; }
+      #brand { position: absolute; left: 164px; top: 700px; padding: 12px 30px; border-radius: 999px; background: #fff; color: #0b1020; font-size: 40px; font-weight: 800; opacity: 0; }
+      #brand span { color: #16a34a; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="5" data-width="1920" data-height="1080">
+      <div id="grid"></div>
+      <svg id="candles" viewBox="0 0 1920 1080" data-layout-ignore></svg>
+      <div id="kick">KELAS TRADING · RAKAMAN</div>
+      <div id="title"></div>
+      <div id="sub"></div>
+      <div id="brand">trader<span>sawit</span>.com</div>
+      <audio id="a1" src="../assets/sfx/sting.wav" data-start="0" data-duration="2.6" data-volume="0.6"></audio>
+      <audio id="a2" src="../assets/sfx/whoosh.wav" data-start="0.3" data-duration="0.55" data-volume="0.4"></audio>
+    </div>
+    <script>
+      const v = window.__hyperframes.getVariables();
+      const words = v.title.split(" ");
+      document.getElementById("title").innerHTML = words.slice(0, -1).join(" ") + ' <span>' + words.slice(-1) + '</span>';
+      document.getElementById("sub").textContent = v.sub;
+      // a row of rising candles on the right
+      const NS = "http://www.w3.org/2000/svg", svg = document.getElementById("candles");
+      const C = [[0,0],[1,-40],[2,20],[3,-60],[4,-110],[5,-80],[6,-150],[7,-200],[8,-170],[9,-250],[10,-310],[11,-280]];
+      C.forEach(([i, d], k) => {
+        const x = 1080 + i * 62, base = 780 + d, up = k === 0 || d < C[k - 1][1];
+        const h = 60 + (k % 3) * 25, y = up ? base - h : base;
+        const wick = document.createElementNS(NS, "line");
+        wick.setAttribute("x1", x + 18); wick.setAttribute("x2", x + 18); wick.setAttribute("y1", y - 30); wick.setAttribute("y2", y + h + 30);
+        wick.setAttribute("stroke", up ? "#22c55e" : "#ef4444"); wick.setAttribute("stroke-width", 4); wick.setAttribute("class", "cd"); wick.setAttribute("opacity", 0);
+        const body = document.createElementNS(NS, "rect");
+        body.setAttribute("x", x); body.setAttribute("y", y); body.setAttribute("width", 36); body.setAttribute("height", h); body.setAttribute("rx", 4);
+        body.setAttribute("fill", up ? "#22c55e" : "#ef4444"); body.setAttribute("class", "cd"); body.setAttribute("opacity", 0);
+        svg.appendChild(wick); svg.appendChild(body);
+      });
+      const tl = gsap.timeline({ paused: true });
+      tl.to(".cd", { opacity: 0.85, duration: 0.25, stagger: 0.05, ease: "power2.out" }, 0.2);
+      tl.fromTo("#kick", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 0.3);
+      tl.fromTo("#title", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.5);
+      tl.fromTo("#sub", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.9);
+      tl.fromTo("#brand", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2)" }, 1.2);
+      tl.to("#root", { opacity: 0, duration: 0.4 }, 4.6);
+      window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl; tl.seek(0);
+    </script>
+  </body>
+</html>

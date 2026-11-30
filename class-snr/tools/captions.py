@@ -1,0 +1,69 @@
+"""Build work/captions.ass from work/words_out.json (words on the edited timeline).
+
+Groups words into short single-line captions, fixes common whisper mishearings of
+trading terms, and offsets everything by the intro length.
+usage: python3 -I tools/captions.py <intro_seconds>
+"""
+import json, re, sys
+OFF = float(sys.argv[1]) if len(sys.argv) > 1 else 0.0
+words = json.load(open("work/words_out.json"))
+
+FIX = [  # (regex, replacement) applied to each caption line, case-insensitive
+    (r"\bcandle ?sti[ck]k?s?\b|\bkandestik\b|\bcandlestik\b", "candlestick"),
+    (r"\bbar ?chat\b", "bar chart"), (r"\bline ?chat\b", "line chart"), (r"\bchat\b", "chart"),
+    (r"\bmaket\b", "market"), (r"\bbayar\b", "buyer"),
+    (r"\benggaw ?feng\b|\benggafing\b|\bengga ?fing\b", "engulfing"),
+    (r"\btradi ?m?view\b|\bradio view\b|\b3D View\b|\btrading view\b", "TradingView"),
+    (r"\bdah club cover\b|\bdark club cover\b", "dark cloud cover"),
+    (r"\bsharami\b", "harami"), (r"\bbulish\b", "bullish"), (r"\bbi signal\b", "buy signal"),
+    (r"\bsele signal\b|\bsaddle signal\b", "sell signal"), (r"\bfebruary gap\b", "fair value gap"),
+    (r"\bslutcher\b", "structure"), (r"\bautobre\b", "Oktober"), (r"\bmunih hissa homa\b", "Munehisa Homma"),
+    (r"\b(echo|week)\b", "wick"), (r"\bkala (hijau|merah|putih|hitam)\b", r"warna \1"),
+    (r"\btantang ?-?tantang\b", "tuan-tuan"), (r"\bfcpu\b", "FCPO"), (r"\bfcpo\b", "FCPO"), (r"\bcasing\b", "piercing"),
+]
+def fix(t):
+    for a, b in FIX: t = re.sub(a, b, t, flags=re.I)
+    return t
+
+# group: break on long gaps, sentence ends, or length
+lines, cur = [], []
+for w, s, e in words:
+    if cur:
+        txt = " ".join(x[0] for x in cur + [[w]])
+        gap = s - cur[-1][2]
+        if gap > 0.55 or len(txt) > 46 or len(cur) >= 8 or cur[-1][0].endswith((".", "?", "!")):
+            lines.append(cur); cur = []
+    cur.append([w, s, e])
+if cur: lines.append(cur)
+
+def ts(t):
+    t = max(0, t); h = int(t // 3600); m = int(t % 3600 // 60); s = t % 60
+    return f"{h}:{m:02d}:{s:05.2f}"
+
+out = []
+for i, ln in enumerate(lines):
+    st = ln[0][1]; en = ln[-1][2] + 0.25
+    if i + 1 < len(lines): en = min(en, lines[i + 1][0][1] - 0.02)
+    if en - st < 0.5: en = st + 0.5
+    txt = fix(" ".join(x[0] for x in ln)).strip()
+    txt = re.sub(r"\s+([,.?!])", r"\1", txt)
+    prev_end = fix(" ".join(x[0] for x in lines[i - 1])).strip() if i else "."
+    if txt and prev_end.endswith((".", "?", "!")): txt = txt[0].upper() + txt[1:]
+    out.append(f"Dialogue: 0,{ts(st + OFF)},{ts(en + OFF)},Cap,,0,0,0,,{txt}")
+
+head = """[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter,46,&H00FFFFFF,&H00FFFFFF,&H00190B06,&H00190B06,-1,0,0,0,100,100,0,0,3,14,0,2,330,330,106,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+"""
+open("work/captions.ass", "w").write(head + "\n".join(out) + "\n")
+print(len(out), "captions")

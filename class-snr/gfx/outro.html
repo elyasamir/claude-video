@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ms" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@500;600;700;800&display=block" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #060b1a; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; font-family: Inter, Arial, sans-serif; color: #fff;
+        background: radial-gradient(1200px 700px at 75% 20%, #1a2c63 0%, rgba(26,44,99,0) 60%), linear-gradient(180deg, #0c1733, #060b1a); }
+      #pre { position: absolute; left: 0; top: 320px; width: 1920px; text-align: center; font-size: 48px; font-weight: 700; color: #9fb0d4; opacity: 0; }
+      #url { position: absolute; left: 50%; top: 410px; transform: translateX(-50%); display: flex; align-items: center; gap: 26px; padding: 34px 64px 34px 40px; border-radius: 999px; background: #fff; color: #0b1020;
+        box-shadow: 0 30px 80px rgba(250,204,21,0.35), 0 0 0 6px rgba(250,204,21,0.5); white-space: nowrap; opacity: 0; }
+      #url i { width: 90px; height: 90px; border-radius: 50%; background: #16a34a; display: block; }
+      #url b { font-size: 104px; font-weight: 800; letter-spacing: -0.02em; }
+      #url b span { color: #16a34a; }
+      #sub { position: absolute; left: 0; top: 650px; width: 1920px; text-align: center; font-size: 50px; font-weight: 800; opacity: 0; }
+      #sub em { font-style: normal; color: #facc15; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1920" data-height="1080">
+      <div id="pre">Belajar trade FCPO bersama</div>
+      <div id="url"><i></i><b>trader<span>sawit</span>.com</b></div>
+      <div id="sub">Daftar kelas &amp; follow untuk <em>live analisis</em> harian</div>
+      <audio id="a1" src="../assets/sfx/whoosh.wav" data-start="0" data-duration="0.55" data-volume="0.4"></audio>
+      <audio id="a2" src="../assets/sfx/impact.wav" data-start="0.3" data-duration="1.2" data-volume="0.4"></audio>
+      <audio id="a3" src="../assets/sfx/ding.wav" data-start="0.8" data-duration="1.6" data-volume="0.35"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#root", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0);
+      tl.fromTo("#pre", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.2);
+      tl.fromTo("#url", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.55, ease: "back.out(2.2)" }, 0.35);
+      tl.fromTo("#sub", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.9);
+      tl.to("#url", { scale: 1.05, duration: 0.45, yoyo: true, repeat: 3, ease: "sine.inOut" }, 1.5);
+      window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl; tl.seek(0);
+    </script>
+  </body>
+</html>

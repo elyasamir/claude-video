@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ms" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@500;600;700;800&display=block" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: transparent; }
+      #root { position: relative; width: 1920px; height: 1080px; background: transparent; font-family: Inter, Arial, sans-serif; color: #fff; }
+      /* static frame: covers the black bands and the Zoom logo */
+      #top { position: absolute; left: 0; top: 0; width: 1920px; height: 165px; background: linear-gradient(180deg, #0c1733, #060b1a); }
+      #top .k { position: absolute; right: 40px; top: 46px; text-align: right; font-size: 28px; font-weight: 700; color: #9fb0d4; letter-spacing: 0.16em; }
+      #top .k b { display: block; margin-top: 4px; font-family: Oswald, Arial, sans-serif; font-size: 44px; letter-spacing: 0.02em; color: #fff; }
+      #top .k b span { color: #facc15; }
+      #top .rec { position: absolute; left: 40px; top: 54px; display: inline-flex; align-items: center; gap: 12px; padding: 8px 18px; background: #e11d48;
+        font-family: Oswald, Arial, sans-serif; font-weight: 700; font-size: 34px; letter-spacing: 0.08em; }
+      #top .rec i { width: 14px; height: 14px; border-radius: 50%; background: #fff; display: block; }
+      #edge { position: absolute; left: 0; top: 161px; width: 1920px; height: 4px; background: linear-gradient(90deg, #e11d48, #facc15); }
+      #bot { position: absolute; left: 0; top: 915px; width: 1920px; height: 165px; background: linear-gradient(180deg, #060b1a, #0c1733); }
+      #edge2 { position: absolute; left: 0; top: 915px; width: 1920px; height: 4px; background: linear-gradient(90deg, #facc15, #e11d48); }
+      #url { position: absolute; right: 40px; top: 1000px; padding: 8px 22px; border-radius: 999px; background: #fff; color: #0b1020; font-size: 30px; font-weight: 800; }
+      #url span { color: #16a34a; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="1920" data-height="1080">
+      <div id="top" data-layout-allow-safe-zone><div class="rec"><i></i>KELAS TRADING</div><div class="k">TOPIK<b>Support &amp; <span>Resistance</span></b></div></div>
+      <div id="edge"></div>
+      <div id="bot"></div>
+      <div id="edge2"></div>
+      <div id="url">trader<span>sawit</span>.com</div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl; tl.seek(0);
+    </script>
+  </body>
+</html>
