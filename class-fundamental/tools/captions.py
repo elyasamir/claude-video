@@ -36,6 +36,20 @@ FIX = [  # (regex, replacement) applied to each caption line, case-insensitive
     (r"\bconformation\b", "confirmation"), (r"\bkegal\b", "gagal"), (r"\bbergitu\b", "begitu"),
     (r"\bFBO\b", "FCPO"), (r"\blucu\b", "lukis"), (r"\bperbuah\b|\bpricet\b", "price"),
     (r"\bdekontinuation\b", "continuation"), (r"\btikirkan\b", "dikira"),
+    (r"\bsawid\b|\bsarawit\b", "sawit"), (r"\bberish\b", "bearish"), (r"\bleging\b", "lagging"),
+    (r"\bswabian oil\b|\bsoal ?bint? oil\b|\bsoal miol\b|\bsoal bin( or)?\b|\bsoya bint oil\b|\bsoil soybean oil\b", "soybean oil"),
+    (r"\bclued oil\b", "crude oil"), (r"\buntuk wit\b", "untuk wheat"), (r"\bwit\b", "wheat"),
+    (r"\b(lannina|lah nina|el nina|lani)\b", "La Nina"), (r"\bbaca( dot |\.)com\b", "barchart.com"),
+    (r"\bdalian (comedy|community) exchange\b", "Dalian Commodity Exchange"), (r"\bpalm olen\b", "palm olein"),
+    (r"\bparm oil\b|\bpump oil\b", "palm oil"), (r"\b(goletai|boletail|moletai)\b", "volatile"), (r"\bvolataliti\b", "volatility"),
+    (r"\bdonatram\b", "Donald Trump"), (r"\btonton pembuahan\b|\btuan-tuan bumbuan\b", "tuan-tuan puan-puan"),
+    (r"\bsparrow\b", "separuh"), (r"\bkitingz\b", "earnings"), (r"\bpengen tahuan\b", "pengetahuan"),
+    (r"\bfavorit\b", "Februari"), (r"\bdua pulimu\b", "2025"), (r"\bjizember\b|\bjenis\b(?= (dan|itu))", "Disember"),
+    (r"\b(old|new) clock\b", r"\1 crop"), (r"\bseri pro trader\b", "Siri Pro Trader"), (r"\bdiman\b", "demand"),
+    (r"\bkemalau\b", "kemarau"), (r"\bmalau\b", "kemarau"), (r"\bbanji\b", "banjir"), (r"\bproduktion\b|\bprodukasi\b", "production"),
+    (r"\bCPU\b", "CPO"), (r"\bZLT1\b", "ZL1!"), (r"\bbusa malaysia\b", "Bursa Malaysia"), (r"\bBkC\b", "Black Sea"),
+    (r"\byusah\b", "Rusia"), (r"\bdikoti\b|\bdikuti\b", "diikuti"), (r"\bjunam\b", "junam"), (r"\bsoibini\b|\bsobiasaannya\b", "soybean"),
+    (r"\bhalga\b|\bhaaga\b", "harga"), (r"\bbul kuat\b", "bull kuat"),
 ]
 def fix(t):
     for a, b in FIX: t = re.sub(a, b, t, flags=re.I)
