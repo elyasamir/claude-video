@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ms" data-resolution="landscape" data-composition-variables='[{"id":"num","type":"string","label":"Num","default":"01"},{"id":"title","type":"string","label":"Title","default":"Kenapa candlestick?"}]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@500;600;700;800&display=block" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: transparent; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; font-family: Inter, Arial, sans-serif; color: #fff; background: transparent; }
+      #lt { position: absolute; left: 40px; top: 18px; display: flex; align-items: stretch; height: 130px; }
+      #num { width: 130px; background: #facc15; color: #111; font-family: Oswald, Arial, sans-serif; font-weight: 700; font-size: 72px; display: flex; align-items: center; justify-content: center; opacity: 0; }
+      #box { padding: 16px 40px 0 30px; background: rgba(6,11,26,0.92); border-top: 4px solid #facc15; opacity: 0; }
+      #box small { display: block; font-size: 28px; font-weight: 800; letter-spacing: 0.2em; color: #fb923c; }
+      #box b { display: block; margin-top: 4px; font-family: Oswald, Arial, sans-serif; font-weight: 700; font-size: 62px; line-height: 1.05; white-space: nowrap; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="4.5" data-width="1920" data-height="1080">
+      <div id="lt"><div id="num"></div><div id="box"><small>BAB</small><b id="t"></b></div></div>
+      <audio id="a1" src="../assets/sfx/whoosh.wav" data-start="0" data-duration="0.55" data-volume="0.35"></audio>
+      <audio id="a2" src="../assets/sfx/pop.wav" data-start="0.35" data-duration="0.16" data-volume="0.35"></audio>
+    </div>
+    <script>
+      const v = window.__hyperframes.getVariables();
+      document.getElementById("num").textContent = v.num;
+      document.getElementById("t").textContent = v.title;
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#num", { opacity: 0, x: -80 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 0.05);
+      tl.fromTo("#box", { opacity: 0, x: -120 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 0.2);
+      tl.to("#lt", { opacity: 0, x: -60, duration: 0.35, ease: "power2.in" }, 4.1);
+      window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl; tl.seek(0);
+    </script>
+  </body>
+</html>

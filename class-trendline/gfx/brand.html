@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ms" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@500;600;700;800&display=block" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: transparent; }
+      #root { position: relative; width: 1920px; height: 1080px; background: transparent; font-family: Inter, Arial, sans-serif; color: #fff; }
+      /* static frame for a full-screen share: covers the browser bar (tabs/url/bookmarks) and the Zoom logo */
+      #top { position: absolute; left: 0; top: 0; width: 1920px; height: 118px; background: linear-gradient(180deg, #0c1733, #060b1a); }
+      #top .rec { position: absolute; left: 32px; top: 34px; display: inline-flex; align-items: center; gap: 12px; padding: 6px 16px; background: #e11d48;
+        font-family: Oswald, Arial, sans-serif; font-weight: 700; font-size: 32px; letter-spacing: 0.08em; }
+      #top .rec i { width: 13px; height: 13px; border-radius: 50%; background: #fff; display: block; }
+      #top .k { position: absolute; left: 360px; top: 30px; font-family: Oswald, Arial, sans-serif; font-weight: 700; font-size: 46px; color: #fff; }
+      #top .k em { font-style: normal; font-family: Inter, Arial, sans-serif; font-size: 24px; font-weight: 700; letter-spacing: 0.16em; color: #9fb0d4; margin-right: 14px; }
+      #top .k span { color: #facc15; }
+      #top .u { position: absolute; right: 32px; top: 32px; padding: 8px 22px; border-radius: 999px; background: #fff; color: #0b1020; font-size: 30px; font-weight: 800; }
+      #top .u span { color: #16a34a; }
+      #edge { position: absolute; left: 0; top: 114px; width: 1920px; height: 4px; background: linear-gradient(90deg, #e11d48, #facc15); }
+      #zlogo { position: absolute; left: 1610px; top: 958px; width: 310px; height: 76px; border-radius: 18px 0 0 18px; background: linear-gradient(90deg, #0c1733, #060b1a); border-left: 4px solid #facc15; }
+      #zlogo b { position: absolute; left: 26px; top: 16px; font-family: Oswald, Arial, sans-serif; font-weight: 700; font-size: 34px; letter-spacing: 0.06em; color: #fff; }
+      #zlogo b span { color: #facc15; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="1920" data-height="1080">
+      <div id="top" data-layout-allow-safe-zone><div class="rec"><i></i>KELAS TRADING</div><div class="k"><em>TOPIK</em>Trendline, Channel &amp; <span>Chart Pattern</span></div><div class="u">trader<span>sawit</span>.com</div></div>
+      <div id="edge"></div>
+      <div id="zlogo" data-layout-allow-safe-zone><b>FCPO <span>CLASS</span></b></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl; tl.seek(0);
+    </script>
+  </body>
+</html>
