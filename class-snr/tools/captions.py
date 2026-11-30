@@ -19,7 +19,7 @@ FIX = [  # (regex, replacement) applied to each caption line, case-insensitive
     (r"\bsele signal\b|\bsaddle signal\b", "sell signal"), (r"\bfebruary gap\b", "fair value gap"),
     (r"\bslutcher\b", "structure"), (r"\bautobre\b", "Oktober"), (r"\bmunih hissa homa\b", "Munehisa Homma"),
     (r"\b(echo|week)\b", "wick"), (r"\bkala (hijau|merah|putih|hitam)\b", r"warna \1"),
-    (r"\btantang ?-?tantang\b", "tuan-tuan"), (r"\bfcpu\b", "FCPO"), (r"\bfcpo\b", "FCPO"), (r"\bcasing\b", "piercing"),
+    (r"\btantang ?-?tantang\b|\btuang-tang\b", "tuan-tuan"), (r"\bFBG\b", "FVG"), (r"\bsnr\b", "SNR"), (r"\bmarket s(lo|l)?ucher\b|\bmarket such a\b", "market structure"), (r"\bfibreli gap\b|\bvalue gap\b", "fair value gap"), (r"\bresistant\b", "resistance"), (r"\bichi boku\b", "Ichimoku"), (r"\bscpo\b", "FCPO"), (r"\bmakadown\b", "markdown"), (r"\bsidae\b", "sidai"), (r"\bi-tread\b", "iTrade"), (r"\bfcpu\b", "FCPO"), (r"\bfcpo\b", "FCPO"), (r"\bcasing\b", "piercing"),
 ]
 def fix(t):
     for a, b in FIX: t = re.sub(a, b, t, flags=re.I)
