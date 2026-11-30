@@ -1,14 +1,13 @@
 """Chapters (source seconds) -> output timeline; writes work/chapters.json."""
 import json
 cuts = json.load(open("work/cuts.json"))
-CH = [(159.5, "Topik: oscillator & divergence"), (276.7, "Apa itu RSI?"),
-      (342.3, "Stochastic RSI & MACD"), (388.9, "Overbought, oversold & level 50"),
-      (594.0, "RSI: market sideway vs trending"), (787.0, "Bias bullish / bearish dengan RSI"),
-      (938.0, "Bullish divergence: 3 jenis reversal"), (1294.0, "Hidden divergence (continuation)"),
-      (1470.0, "Latihan: cari divergence di chart"), (2089.0, "Bearish divergence"),
-      (2316.0, "Bearish divergence di chart"), (2677.0, "Indicator RSI divergence"),
-      (2852.0, "Contoh entry: 2 candle high"), (3353.0, "Target TP & cut loss guna ATR"),
-      (3509.0, "Recap & penutup")]
+CH = [(25.0, "Topik malam ini"), (53.6, "Trendline: sambung support & resistance"),
+      (348.0, "Timeframe & confirm breakout"), (532.0, "Channel"),
+      (774.0, "Chart pattern bermula dari trendline"), (841.0, "Cup & handle"),
+      (991.0, "Ukur target cup & handle"), (1196.0, "Double bottom (W)"),
+      (1381.0, "Double top (M)"), (1502.0, "Falling & rising wedge (diagonal)"),
+      (1894.0, "Soal jawab: cup & handle besar"), (2042.0, "Maklum balas & kelas seterusnya"),
+      (2249.0, "Diagonal vs triangle vs channel"), (2380.0, "Penutup")]
 starts, acc = [], 0.0
 for s, e in cuts: starts.append(acc); acc += e - s
 def to_out(t):

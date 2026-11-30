@@ -36,6 +36,14 @@ FIX = [  # (regex, replacement) applied to each caption line, case-insensitive
     (r"\bconformation\b", "confirmation"), (r"\bkegal\b", "gagal"), (r"\bbergitu\b", "begitu"),
     (r"\bFBO\b", "FCPO"), (r"\blucu\b", "lukis"), (r"\bperbuah\b|\bpricet\b", "price"),
     (r"\bdekontinuation\b", "continuation"), (r"\btikirkan\b", "dikira"),
+    (r"\bchainer\b|\bsina\b|\bcena\b", "channel"), (r"\b(card|cut|cat|kek|kak) ?(and )?hander\b|\bcard handle\b|\bchart handle\b", "cup & handle"),
+    (r"\bhander\b|\bhenda\b", "handle"), (r"\bresistan\b|\bresistent\b", "resistance"), (r"\bsapot\b", "support"),
+    (r"\bweak\b", "wick"), (r"\b(train|trail|trelin) ?line\b|\btrelin\b", "trendline"),
+    (r"\b(falling|rising) wa(i)?st\b", r"\1 wedge"), (r"\biliak waist\b|\bwish\b", "wedge"),
+    (r"\bnak kaman\b", "rakaman"), (r"\bpegarkan\b|\bpergakkan\b", "pergerakan"), (r"\bsahaam\b", "saham"),
+    (r"\bpatterna\b", "pattern dia"), (r"\btifri\b", "timeframe"), (r"\bbajar\b", "belajar"), (r"\bkelah\b", "kelas"),
+    (r"\btrade goal, forehand\b", "Gold, forex"), (r"\bpernah line\b", "trendline"), (r"\bmenyerung\b", "menyerong"),
+    (r"\bbelaku\b", "berlaku"), (r"\bthrow fly\b", "throwback"), (r"\bmenit\b", "minit"), (r"\btopi\b", "topik"),
 ]
 def fix(t):
     for a, b in FIX: t = re.sub(a, b, t, flags=re.I)
