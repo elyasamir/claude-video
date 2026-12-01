@@ -1,0 +1,25 @@
+0:00 Intro
+0:22 Topik: spread trading
+1:11 Apa itu spread?
+2:57 Kelebihan spread: margin rendah
+4:08 Pilih kontrak spread: S1 & S2
+6:27 Code spread di TradingView
+7:26 Baca harga spread: positif & negatif
+11:14 Spread di QST
+13:11 Spread bergerak slow & steady
+16:18 Demo: buy spread di QST
+20:01 Fokus harga entry, bukan P&L
+23:30 TP & stop loss untuk spread
+25:24 Harga TradingView vs platform
+27:45 Spread di iTrade
+28:51 Margin penuh & overnight
+30:07 Beza S1 dan S2
+33:28 Broker fee & code kontrak
+38:06 Strategi: multiple timeframe
+44:15 Entry: sell di resistance, buy di support
+47:32 Spread untuk newbie
+48:12 Demo order di iTrade
+51:02 Demo QST mobile: watchlist & chart
+56:24 Order ticket: TP & stop loss
+66:51 P&L overnight di QST
+68:56 Penutup

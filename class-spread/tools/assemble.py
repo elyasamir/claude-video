@@ -22,7 +22,7 @@ f.append("[b0][bf]overlay=0:0:shortest=1[b1]")
 last = "b1"
 for k, c in enumerate(ch):
     i = N0 + k; t = c["t"]
-    f.append(f"[{i}:v]format=rgba,setpts=PTS-STARTPTS+{t}/TB[c{k}]")
+    f.append(f"[{i}:v]crop=1920:200:0:0,format=rgba,setpts=PTS-STARTPTS+{t}/TB[c{k}]")  # card lives in the top 200px; cropping keeps queued frames small
     f.append(f"[{last}][c{k}]overlay=0:0:eof_action=pass[b{k+2}]")
     last = f"b{k+2}"
 f.append(f"[{last}]subtitles=work/captions.ass:fontsdir=/usr/share/fonts/opentype/inter,format=yuv420p[vb]")
