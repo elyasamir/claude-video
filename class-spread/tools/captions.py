@@ -50,6 +50,19 @@ FIX = [  # (regex, replacement) applied to each caption line, case-insensitive
     (r"\bCPU\b", "CPO"), (r"\bZLT1\b", "ZL1!"), (r"\bbusa malaysia\b", "Bursa Malaysia"), (r"\bBkC\b", "Black Sea"),
     (r"\byusah\b", "Rusia"), (r"\bdikoti\b|\bdikuti\b", "diikuti"), (r"\bjunam\b", "junam"), (r"\bsoibini\b|\bsobiasaannya\b", "soybean"),
     (r"\bhalga\b|\bhaaga\b", "harga"), (r"\bbul kuat\b", "bull kuat"),
+    (r"\bconflaks\b|\bcontrack\b|\bconsek\b", "kontrak"), (r"\bhamaajin\b|\bharmajin\b", "half margin"), (r"\bmajin(nya)?\b", r"margin\1"),
+    (r"\bjualai\b|\bjular\b", "Julai"), (r"\bberrepik(-repik)?\b", r"pelik\1"), (r"\bi ?tweet\b", "iTrade"),
+    (r"\bwashlist\b|\bwasilis\b", "watchlist"), (r"\bovi\b|\bov\b", "overnight"), (r"\bskarping\b", "scalping"), (r"\bstali\b", "sesuai"),
+    (r"\bQSD\b|\bQXT\b|\bKST\b", "QST"), (r"\btrig review\b|\btrade view\b", "TradingView"),
+    (r"\btuan-tuan (bambuan|bumbuan)\b|\bpembombuhan\b|\bnombomkan\b|\bterbombuan\b", "tuan-tuan puan-puan"),
+    (r"\bharamini?\b", "harami"), (r"\bkandal\b", "candle"), (r"\bhekin ashi\b", "Heikin Ashi"),
+    (r"\bstock as stick\b|\bstokestik\b", "stochastic"), (r"\bfaker training\b", "paper trading"),
+    (r"\bgood deal (cancel|date)\b", r"good till \1"), (r"\bvally titi\b", "validity"), (r"\bmoda\b", "modal"),
+    (r"\bafal\b", "hafal"), (r"\bclosin kondame\b", "closing candle"), (r"\bair risk\b", "high risk"),
+    (r"\bproanalysis\b", "Pro Analysis"), (r"\brungak\b", "rongak"), (r"\bNPC([NQU]25)\b", r"MPC\1"), (r"\bselentak\b", "serentak"),
+    (r"\banalysties\b", "analysis"), (r"\bbermafakkan\b", "bermanfaat"), (r"\bbiasi signal\b", "buy signal"),
+    (r"\bennambar\b", "enable"), (r"\bresistant\b", "resistance"), (r"\bkliar\b", "clear"), (r"\bfCP Oah margin\b", "FCPO half margin"),
+    (r"\bFCP Oah\b", "FCPO half"), (r"\bmulti(plier)? time frame\b", "multiple timeframe"),
 ]
 def fix(t):
     for a, b in FIX: t = re.sub(a, b, t, flags=re.I)

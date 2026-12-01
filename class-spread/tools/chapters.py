@@ -1,15 +1,18 @@
 """Chapters (source seconds) -> output timeline; writes work/chapters.json."""
 import json
 cuts = json.load(open("work/cuts.json"))
-CH = [(40.0, "Topik: fundamental analysis"), (139.0, "Kenapa fundamental? News bersifat lagging"),
-      (223.0, "Production: sawit vs soybean oil dunia"), (483.0, "Gandum, sunflower oil & jagung"),
-      (639.0, "Bekalan & permintaan minyak sayuran dunia"), (1033.0, "Rumusan industri sawit 2023 (MPOB)"),
-      (1648.0, "Production & stockpile"), (1819.0, "Export = permintaan"),
-      (2050.0, "Cuaca: banjir, El Nino & La Nina"), (2409.0, "Polisi biofuel: B40 & RFS"),
-      (2826.0, "Acreage report"), (2922.0, "Trade policy: duti eksport & DMO Indonesia"),
-      (3123.0, "Politik: perang Rusia-Ukraine"), (3312.0, "Seasonality"),
-      (3614.0, "Spread: premium & discount"), (3795.0, "COT report"),
-      (4067.0, "Soal jawab: Dalian & soybean oil"), (4547.0, "Penutup")]
+CH = [(117.0, "Topik: spread trading"), (201.0, "Apa itu spread?"),
+      (337.0, "Kelebihan spread: margin rendah"), (426.0, "Pilih kontrak spread: S1 & S2"),
+      (585.0, "Code spread di TradingView"), (650.0, "Baca harga spread: positif & negatif"),
+      (911.0, "Spread di QST"), (1054.0, "Spread bergerak slow & steady"),
+      (1273.0, "Demo: buy spread di QST"), (1568.0, "Fokus harga entry, bukan P&L"),
+      (1821.0, "TP & stop loss untuk spread"), (1969.0, "Harga TradingView vs platform"),
+      (2139.0, "Spread di iTrade"), (2217.0, "Margin penuh & overnight"),
+      (2313.0, "Beza S1 dan S2"), (2601.0, "Broker fee & code kontrak"),
+      (2981.0, "Strategi: multiple timeframe"), (3469.0, "Entry: sell di resistance, buy di support"),
+      (3707.0, "Spread untuk newbie"), (3755.0, "Demo order di iTrade"),
+      (3978.0, "Demo QST mobile: watchlist & chart"), (4468.0, "Order ticket: TP & stop loss"),
+      (5356.0, "P&L overnight di QST"), (5505.0, "Penutup")]
 starts, acc = [], 0.0
 for s, e in cuts: starts.append(acc); acc += e - s
 def to_out(t):
