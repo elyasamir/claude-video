@@ -32,10 +32,8 @@
       /* highlight on the phone */
       .hl { position: absolute; border: 6px solid #facc15; border-radius: 16px; box-shadow: 0 0 0 9999px rgba(6,11,26,0.35), 0 0 30px rgba(250,204,21,0.8); opacity: 0; }
 
-      /* censor label over the client's account name/code (already blurred in the footage) */
-      #censor { position: absolute; left: 252px; top: 274px; width: 592px; height: 72px; border-radius: 14px; background: #0c1733; border: 3px solid #e11d48;
-        display: flex; align-items: center; justify-content: center; gap: 12px; font-family: Oswald, Arial, sans-serif; font-weight: 700; font-size: 30px; letter-spacing: 0.04em; opacity: 0; }
-      #censor i { font-style: normal; font-size: 28px; }
+      /* plain box over the client's account name/code (already blurred in the footage) */
+      #censor { position: absolute; left: 252px; top: 276px; width: 592px; height: 68px; border-radius: 12px; background: #e9ebef; opacity: 0; }
 
       /* intro banner across the phone */
       #intro { position: absolute; left: 0; top: 760px; width: 1080px; opacity: 0; }
@@ -62,8 +60,8 @@
       <div id="dots"></div>
       <div id="phone"></div>
       <video id="v" class="clip" src="assets/cut.mp4" data-start="0" data-duration="296.88" data-media-start="0" data-has-audio="true" playsinline></video>
+      <div id="censor" data-layout-allow-safe-zone></div>
       <div id="hls"></div>
-      <div id="censor" data-layout-allow-safe-zone><i>🔒</i>NAMA &amp; KOD KLIEN DISEMBUNYIKAN</div>
 
       <div id="tag" data-layout-allow-safe-zone><i></i>TUTORIAL iTRADE</div>
       <div id="url" data-layout-allow-safe-zone>trader<span>sawit</span>.com</div>
@@ -144,8 +142,8 @@
       tl.to("#topic0", { opacity: 0, y: -20, duration: 0.25 }, SECS[0].t0 - 0.25);
       tl.fromTo("#tag i", { opacity: 1 }, { opacity: 0.25, duration: 0.6, yoyo: true, repeat: Math.floor(VID / 0.6), ease: "sine.inOut" }, 0);
 
-      // censor label stays on from the first portfolio screen to the end
-      tl.fromTo("#censor", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, CENSOR);
+      // blank box stays on from the first portfolio screen to the end
+      tl.set("#censor", { opacity: 1 }, CENSOR);
 
       SECS.forEach((s, k) => {
         const d = s.t1 - s.t0;
