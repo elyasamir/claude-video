@@ -63,6 +63,14 @@ FIX = [  # (regex, replacement) applied to each caption line, case-insensitive
     (r"\banalysties\b", "analysis"), (r"\bbermafakkan\b", "bermanfaat"), (r"\bbiasi signal\b", "buy signal"),
     (r"\bennambar\b", "enable"), (r"\bresistant\b", "resistance"), (r"\bkliar\b", "clear"), (r"\bfCP Oah margin\b", "FCPO half margin"),
     (r"\bFCP Oah\b", "FCPO half"), (r"\bmulti(plier)? time frame\b", "multiple timeframe"),
+    (r"\bB rabbit tomatoes\b|波|Woneم", ""), (r"\bBAH\b|\bva h\b", "VAH"), (r"\bva hbl\b|\bvah vl\b|\bvah val\b", "VAH & VAL"), (r"\bvl\b", "VAL"),
+    (r"\bfail option\b", "failed auction"), (r"\bfood ?print\b", "footprint"), (r"\blow (vno|vn|volume note)\b", "low volume node"),
+    (r"\bhigh volume note\b", "high volume node"), (r"\bIRVG\b|\biFVG\b", "iFVG"), (r"\bAVG\b", "FVG"), (r"\bevigy\b", "FVG"),
+    (r"\bresource resiwala\b|\bresiwala\b", "risk reward"), (r"\b(\d) disepar (\d)\b", r"\1:\2"), (r"\basl\b", "SL"), (r"\bponsel\b", "sell"),
+    (r"\bncpu\b|\bsepo\b", "FCPO"), (r"\bbukul\b|\bbukum\b", "pukul"), (r"\bbukum pipe\b", "pukul lima"), (r"\bterit\b", "trade"),
+    (r"\bkanda\b|\bkandel\b|\bcandelan\b", "candle"), (r"\btuan-tuan-tuan\b", "tuan-tuan"), (r"\bhin\b", "hint"), (r"\bmelemar\b", "melemah"),
+    (r"\brezen\b", "reason"), (r"\bkeawasan\b", "kawasan"), (r"\bkeliar\b", "clear"), (r"\blucisan\b", "lukisan"), (r"\blucis\b", "lukis"),
+    (r"\bkala\b", "warna"), (r"\btuka\b", "tukar"), (r"\bpelot(kan)?\b", r"plot\1"), (r"\bberbaya\b", "berbayar"), (r"\bresistent\b", "resistance"),
 ]
 def fix(t):
     for a, b in FIX: t = re.sub(a, b, t, flags=re.I)
