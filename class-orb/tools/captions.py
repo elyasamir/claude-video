@@ -71,6 +71,13 @@ FIX = [  # (regex, replacement) applied to each caption line, case-insensitive
     (r"\bkanda\b|\bkandel\b|\bcandelan\b", "candle"), (r"\btuan-tuan-tuan\b", "tuan-tuan"), (r"\bhin\b", "hint"), (r"\bmelemar\b", "melemah"),
     (r"\brezen\b", "reason"), (r"\bkeawasan\b", "kawasan"), (r"\bkeliar\b", "clear"), (r"\blucisan\b", "lukisan"), (r"\blucis\b", "lukis"),
     (r"\bkala\b", "warna"), (r"\btuka\b", "tukar"), (r"\bpelot(kan)?\b", r"plot\1"), (r"\bberbaya\b", "berbayar"), (r"\bresistent\b", "resistance"),
+    (r"\b(OLB|OAB|op|oral B|poh|WRB)\b", "ORB"), (r"\b(EVG|FVT)\b", "FVG"), (r"\bfairly gap\b", "fair value gap"), (r"\bdireksin\b", "direction"),
+    (r"\btraining (range|plan)\b", r"trading \1"), (r"\bcandel\b|\bscandal\b", "candle"), (r"\btipe\b|\btiff fair\b", "TP"),
+    (r"\bpuluh bag\b", "pullback"), (r"\b(lower|mid|upper) ban\b", r"\1 band"), (r"\bkundangkan\b", "gunakan"), (r"\bconfluen\b", "confluence"),
+    (r"\bhigh reach\b", "high risk"), (r"\bistin\b", "Isnin"), (r"\bbetang\b", "petang"), (r"\bdibek test\b|\bbad test\b|\bbetas\b", "back test"),
+    (r"\bsaksas rate\b", "success rate"), (r"\bseminilam\b", "sembilan"), (r"\bchapai\b", "capai"), (r"\bx to x\b", "X-to-X"),
+    (r"\bwind rate\b", "win rate"), (r"\bteren\b", "trend"), (r"\bkedabak\b", "gedabak"), (r"\bselong\b", "long"), (r"\bjumah\b|\bjumat\b", "Jumaat"),
+    (r"\bmenit\b", "minit"), (r"\blima belakang\b|\blima belah\b", "lima belas"), (r"\bresisted\b", "resistance"),
 ]
 def fix(t):
     for a, b in FIX: t = re.sub(a, b, t, flags=re.I)

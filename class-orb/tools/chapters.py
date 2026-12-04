@@ -1,16 +1,16 @@
 """Chapters (source seconds) -> output timeline; writes work/chapters.json."""
 import json
 cuts = json.load(open("work/cuts.json"))
-CH = [(226.0, "Topik: revision volume profile"), (258.0, "Volume profile perlukan TradingView berbayar"),
-      (454.0, "Jenis volume profile: session VP HD"), (570.0, "Volume biasa vs volume profile"),
-      (727.0, "VPOC, VAH & VAL"), (889.0, "Value area"),
-      (984.0, "Buyer atau seller di POC? (footprint)"), (1278.0, "HVN & LVN"),
-      (1465.0, "Cara guna: cari S&R di luar value area"), (1638.0, "Value area bergerak & failed auction"),
-      (1916.0, "iFVG di luar value area"), (2001.0, "SBR & RBS dengan order block"),
-      (2241.0, "Contoh: FVG & LVN sebagai support"), (2301.0, "Setting volume profile: value area 40%"),
-      (2463.0, "Timeframe besar: periodic volume profile"), (2677.0, "TP & SL guna ATR"),
-      (2829.0, "Volume profile terbaik masa sideways"), (2909.0, "Direction: divergence RSI & volume delta"),
-      (3162.0, "Entry di sempadan value area"), (3300.0, "Penutup")]
+CH = [(6.8, "Apa itu ORB (opening range breakout)?"), (47.0, "Bila guna ORB: pagi, petang, malam"),
+      (148.0, "Candle range: M5, M15 atau M30"), (230.0, "TP berasaskan ATR & win rate"),
+      (281.0, "ORB untuk direction, entry di FVG"), (311.0, "Contoh trade Jumaat: +20 tick"),
+      (417.0, "Kenapa ORB petang lebih baik"), (510.0, "Combine ORB dengan pullback & MA"),
+      (615.0, "Win rate vs sasaran TP"), (708.0, "Weekly ORB: entry seminggu sekali"),
+      (794.0, "ORB pagi ini: range besar"), (885.0, "ORB modified & keputusan minggu lepas"),
+      (1083.0, "Live: tunggu range 10:45 pagi"), (1556.0, "Breakout & entry di FVG"),
+      (1810.0, "Tiada FVG? Guna moving average"), (1873.0, "Tunggu candle close"),
+      (1952.0, "ORB baru untuk sesi petang"), (2042.0, "Daily: sideways & sasaran RM5,000"),
+      (2173.0, "Penutup")]
 starts, acc = [], 0.0
 for s, e in cuts: starts.append(acc); acc += e - s
 def to_out(t):
