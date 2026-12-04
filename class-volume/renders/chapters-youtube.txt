@@ -1,0 +1,21 @@
+0:00 Intro
+0:05 Topik: revision volume profile
+0:28 Volume profile perlukan TradingView berbayar
+2:17 Jenis volume profile: session VP HD
+2:51 Volume biasa vs volume profile
+4:57 VPOC, VAH & VAL
+6:56 Value area
+8:05 Buyer atau seller di POC? (footprint)
+11:43 HVN & LVN
+14:10 Cara guna: cari S&R di luar value area
+16:41 Value area bergerak & failed auction
+20:52 iFVG di luar value area
+22:03 SBR & RBS dengan order block
+25:12 Contoh: FVG & LVN sebagai support
+25:59 Setting volume profile: value area 40%
+28:22 Timeframe besar: periodic volume profile
+31:19 TP & SL guna ATR
+32:52 Volume profile terbaik masa sideways
+34:03 Direction: divergence RSI & volume delta
+37:29 Entry di sempadan value area
+38:55 Penutup
