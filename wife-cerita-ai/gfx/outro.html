@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600;700&display=block" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #f4efe8; }
+      #root { position: relative; width: 1080px; height: 1920px; background: #f4efe8; font-family: Inter, Arial, sans-serif; color: #2b2622; }
+      #k { position: absolute; left: 0; top: 700px; width: 1080px; text-align: center; font-size: 28px; letter-spacing: 0.3em; text-transform: uppercase; color: #8a8079; font-weight: 600; opacity: 0; }
+      #n { position: absolute; left: 0; top: 770px; width: 1080px; text-align: center; font-family: Fraunces, Georgia, serif; font-size: 104px; line-height: 1.05; opacity: 0; }
+      #n em { font-style: italic; color: #c98b6b; }
+      #line { position: absolute; left: 470px; top: 1020px; width: 140px; height: 3px; background: #c98b6b; transform: scaleX(0); }
+      #s { position: absolute; left: 0; top: 1060px; width: 1080px; text-align: center; font-size: 40px; font-weight: 500; color: #2b2622; opacity: 0; }
+      #s b { font-weight: 700; color: #9c5b3e; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="4" data-width="1080" data-height="1920">
+      <div id="k">Terima kasih kerana menonton</div>
+      <div id="n">MamaDhia's<br /><em>Hidden Gems</em></div>
+      <div id="line"></div>
+      <div id="s">Follow untuk <b>lebih banyak tutorial</b></div>
+      <audio id="a1" src="../assets/sfx/whoosh.wav" data-start="0.05" data-duration="0.55" data-volume="0.3"></audio>
+      <audio id="a2" src="../assets/sfx/ding.wav" data-start="0.7" data-duration="1.6" data-volume="0.25"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#k", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 0.15);
+      tl.fromTo("#n", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 0.3);
+      tl.to("#line", { scaleX: 1, duration: 0.5, ease: "power2.out" }, 0.9);
+      tl.fromTo("#s", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 1.1);
+      window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl; tl.seek(0);
+    </script>
+  </body>
+</html>

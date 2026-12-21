@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600;700&display=block" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #f4efe8; }
+      #root { position: relative; width: 1080px; height: 1920px; background: #f4efe8; font-family: Inter, Arial, sans-serif; color: #2b2622; }
+      #tl { position: absolute; left: 90px; top: 62px; font-size: 26px; letter-spacing: 0.22em; text-transform: uppercase; color: #8a8079; font-weight: 500; }
+      #tr { position: absolute; right: 90px; top: 50px; font-family: Fraunces, Georgia, serif; font-style: italic; font-size: 38px; color: #2b2622; }
+      #tr span { color: #c98b6b; }
+      #slot { position: absolute; left: 90px; top: 150px; width: 900px; height: 1600px; border-radius: 40px; background: #ddd4c9; box-shadow: 0 24px 60px rgba(60,40,20,0.16); }
+      #dot { position: absolute; left: 532px; top: 1886px; width: 16px; height: 16px; border-radius: 50%; background: #c98b6b; opacity: 0.0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="1080" data-height="1920">
+      <div id="tl">Tutorial · Cerita Pendek AI</div>
+      <div id="tr">MamaDhia's <span>Hidden Gems</span></div>
+      <div id="slot"></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl; tl.seek(0);
+    </script>
+  </body>
+</html>

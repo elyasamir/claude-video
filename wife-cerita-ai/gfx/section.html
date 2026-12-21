@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait" data-composition-variables='[{"id":"num","type":"string","label":"Num","default":"1"},{"id":"title","type":"string","label":"Title","default":"Idea cerita"},{"id":"tool","type":"string","label":"Tool","default":"ChatGPT"}]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600;700&display=block" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+      #root { position: relative; width: 1080px; height: 1920px; background: transparent; font-family: Inter, Arial, sans-serif; color: #2b2622; }
+      #card { position: absolute; left: 130px; top: 190px; width: 820px; padding: 26px 34px 28px; border-radius: 30px; background: rgba(251,248,243,0.96); box-shadow: 0 18px 44px rgba(40,25,10,0.18); display: flex; align-items: center; gap: 26px; opacity: 0; }
+      #num { flex: none; width: 92px; height: 92px; border-radius: 50%; background: #c98b6b; color: #fff; display: flex; align-items: center; justify-content: center; font-family: Fraunces, Georgia, serif; font-size: 52px; }
+      #k { font-size: 24px; letter-spacing: 0.24em; text-transform: uppercase; color: #8a8079; font-weight: 600; }
+      #t { margin-top: 4px; font-family: Fraunces, Georgia, serif; font-size: 52px; line-height: 1.05; }
+      #t em { font-style: italic; color: #9c5b3e; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="4" data-width="1080" data-height="1920">
+      <div id="card"><div id="num"></div><div><div id="k"></div><div id="t"></div></div></div>
+    </div>
+    <script>
+      const v = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || { num: "1", title: "Idea cerita", tool: "ChatGPT" };
+      document.getElementById("num").textContent = v.num;
+      document.getElementById("k").textContent = "Langkah " + v.num + " · " + v.tool;
+      document.getElementById("t").innerHTML = v.title;
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#card", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.05);
+      tl.fromTo("#num", { scale: 0.4 }, { scale: 1, duration: 0.45, ease: "back.out(2.2)", immediateRender: false }, 0.2);
+      tl.to("#card", { opacity: 0, y: -20, duration: 0.35, ease: "power2.in" }, 3.6);
+      window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl; tl.seek(0);
+    </script>
+  </body>
+</html>
