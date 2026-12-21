@@ -6,9 +6,10 @@ inputs (work/): g_intro.mp4, cut.mp4, g_secNN.mov, sections.json, captions.ass, 
         (assets/): bg.png, mask.png, sfx/pop.wav
 """
 import json, subprocess, sys
+D = subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0","work/cut.mp4"]).decode().strip()
 out = sys.argv[1]
 secs = json.load(open("work/sections.json"))
-inp = ["-i", "work/g_intro.mp4", "-i", "work/cut.mp4", "-loop", "1", "-i", "assets/bg.png", "-loop", "1", "-i", "assets/mask.png"]
+inp = ["-i", "work/g_intro.mp4", "-i", "work/cut.mp4", "-loop", "1", "-framerate", "30", "-t", D, "-i", "assets/bg.png", "-loop", "1", "-framerate", "30", "-t", D, "-i", "assets/mask.png"]
 N0 = 4
 for s in secs: inp += ["-i", f"work/g_sec{s['num']}.mov"]
 inp += ["-i", "assets/sfx/pop.wav", "-i", "work/g_outro.mp4"]
@@ -20,7 +21,7 @@ f.append("[1:v]scale=900:1600:flags=lanczos,fps=30,format=rgba[cv]")
 f.append("[3:v]format=gray,scale=900:1600[mk]")
 f.append("[cv][mk]alphamerge[cr]")
 f.append("[2:v]format=rgba[bg]")
-f.append("[bg][cr]overlay=90:150:shortest=1[b0]")
+f.append(f"[bg][cr]overlay=90:150:shortest=1,trim=duration={D}[b0]")
 last = "b0"
 for k, s in enumerate(secs):
     i = N0 + k
