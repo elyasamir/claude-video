@@ -32,12 +32,18 @@
       #cap { position: absolute; left: 0; right: 0; top: 1218px; height: 100px; }
       #cap div { position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; padding: 6px 30px 2px; border-radius: 20px; background: rgba(19,33,44,0.94); color: #fff; font-size: 64px; font-weight: 800; line-height: 1.2; opacity: 0; }
       #cap div i { font-style: normal; color: var(--y); }
+      #avatar { position: absolute; right: 64px; top: 90px; width: 150px; height: 150px; border-radius: 50%; border: 6px solid var(--y); box-shadow: 0 10px 26px rgba(0,0,0,0.45); overflow: hidden; opacity: 0; }
+      #avatar img { width: 100%; height: 100%; display: block; }
+      #site { position: absolute; left: 70px; top: 140px; height: 58px; padding: 0 24px 0 16px; border-radius: 29px; background: rgba(11,42,31,0.9); border: 3px solid var(--y); display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 800; font-size: 32px; opacity: 0; }
+      #site i { width: 30px; height: 30px; border-radius: 50%; background: var(--y); color: var(--ink); font-style: normal; font-size: 18px; display: flex; align-items: center; justify-content: center; }
+      #end .pres { position: absolute; left: 90px; bottom: 0; width: 900px; height: auto; filter: drop-shadow(0 30px 60px rgba(0,0,0,0.55)); }
+      #end .url { position: absolute; left: 50%; top: 790px; transform: translateX(-50%); white-space: nowrap; padding: 8px 40px; border-radius: 50px; background: var(--y); color: var(--ink); font: 400 84px/1 "Bebas Neue"; letter-spacing: 0.02em; box-shadow: 0 10px 0 rgba(0,0,0,0.25); z-index: 2; }
       /* end card */
       #end { position: absolute; inset: 0; opacity: 0; background: radial-gradient(circle at 50% 42%, #2a8a62 0%, #145238 45%, #0b2a1f 100%); }
-      #end .big { position: absolute; left: 60px; right: 60px; top: 520px; text-align: center; font: 400 170px/0.92 "Bebas Neue"; color: #fff; }
+      #end .big { position: absolute; left: 60px; right: 60px; top: 230px; text-align: center; font: 400 170px/0.92 "Bebas Neue"; color: #fff; }
       #end .big em { font-style: normal; color: var(--y); }
-      #end .dis { position: absolute; left: 150px; right: 150px; top: 900px; text-align: center; font-weight: 700; font-size: 38px; color: var(--c); padding: 14px 20px; border-radius: 22px; border: 4px dashed rgba(255,246,227,0.6); }
-      #end .logo { position: absolute; left: 50%; top: 1080px; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; padding: 10px 26px 10px 12px; border-radius: 40px; background: var(--c); }
+      #end .dis { position: absolute; left: 150px; right: 150px; top: 600px; text-align: center; font-weight: 700; font-size: 38px; color: var(--c); padding: 14px 20px; border-radius: 22px; border: 4px dashed rgba(255,246,227,0.6); }
+      #end .logo { position: absolute; left: 50%; top: 110px; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; padding: 10px 26px 10px 12px; border-radius: 40px; background: var(--c); }
       #end .logo i { width: 60px; height: 60px; border-radius: 50%; background: var(--g); color: var(--y); display: flex; align-items: center; justify-content: center; font-style: normal; font-weight: 800; font-size: 26px; }
       #end .logo span { font-weight: 800; font-size: 32px; color: var(--ink); line-height: 1; }
       #end .logo small { display: block; font-size: 20px; font-weight: 700; color: var(--g); letter-spacing: 0.08em; }
@@ -210,7 +216,7 @@
           <g id="s12-hh"><line y2="-50" stroke="#1d2622" stroke-width="12" stroke-linecap="round" /></g><g id="s12-mh"><line y2="-80" stroke="#e04848" stroke-width="8" stroke-linecap="round" /></g><circle r="10" fill="#1d2622" /></g></g>
         <g transform="translate(540,800)"><g id="s12-p1"><rect x="-400" y="-52" width="800" height="104" rx="52" fill="#fff" stroke="#0b2a1f" stroke-width="7" /><text class="bb" x="-350" y="22" font-size="64" fill="#1f6f50">PAGI</text><text class="bb" x="350" y="22" text-anchor="end" font-size="64" fill="#1d2622">10:30 – 12:30</text></g></g>
         <g transform="translate(540,925)"><g id="s12-p2"><rect x="-400" y="-52" width="800" height="104" rx="52" fill="#fff" stroke="#0b2a1f" stroke-width="7" /><text class="bb" x="-350" y="22" font-size="64" fill="#1f6f50">PETANG</text><text class="bb" x="350" y="22" text-anchor="end" font-size="64" fill="#1d2622">2:30 – 6:00</text></g></g>
-        <g transform="translate(540,1050)"><g id="s12-p3"><rect x="-400" y="-52" width="800" height="104" rx="52" fill="#13212c" stroke="#f6c445" stroke-width="7" /><text class="bb" x="-350" y="22" font-size="64" fill="#f6c445">MALAM</text><text x="-160" y="16" font-size="30" fill="#fff6e3">Isnin – Khamis</text><text class="bb" x="350" y="22" text-anchor="end" font-size="64" fill="#fff">9:00 – 11:30</text></g></g>
+        <g transform="translate(540,1050)"><g id="s12-p3"><rect x="-400" y="-52" width="800" height="104" rx="52" fill="#13212c" stroke="#f6c445" stroke-width="7" /><text class="bb" x="-350" y="22" font-size="64" fill="#f6c445">MALAM</text><text x="-160" y="16" font-size="30" fill="#fff6e3">Isnin – Khamis</text><text class="bb" x="350" y="22" text-anchor="end" font-size="64" fill="#fff">9:00 – 11:00</text></g></g>
       </svg></div>
 
       <!-- s13 -->
@@ -232,10 +238,15 @@
       <div id="dots">{{DOTS}}</div>
       <div id="cap">{{CAPS_HTML}}</div>
 
+      <div id="avatar" data-layout-allow-safe-zone><img src="assets/img/avatar.png" alt="" /></div>
+      <div id="site" data-layout-allow-safe-zone><i>▶</i>tradersawit.com</div>
+
       <div id="end">
+        <img class="pres" src="assets/img/presenter.png" alt="" />
         <div class="big">Faham dulu,<br /><em>baru trade.</em></div>
         <div class="dis">Pendidikan sahaja, bukan cadangan beli atau jual.</div>
         <div class="logo"><i>FET</i><span>Futures Elite Traders<small>FCPO · PENDIDIKAN</small></span></div>
+        <div class="url">tradersawit.com</div>
       </div>
 
       <audio id="vo" src="assets/vo/all_n.wav" data-start="{{A}}" data-duration="{{VODUR}}" data-volume="1"></audio>
@@ -280,6 +291,8 @@
       tl.fromTo("#cloud1", { x: -40 }, { x: 60, duration: D.endStart, ease: "none" }, 0);
       tl.fromTo("#cloud2", { x: 30 }, { x: -70, duration: D.endStart, ease: "none" }, 0);
 
+      tl.fromTo("#avatar", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2.5)" }, 0.3);
+      tl.fromTo("#site", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 0.5);
       // s01 hook
       pop("#h-t1", 0.05, { y0: 40 }); pop("#h-t2", T.h_rm50, { s0: 0.2, ease: "back.out(3)" });
       pop("#h-aiman", 0.1, { s0: 0.8, y0: 300, ease: "back.out(1.4)" });
@@ -389,6 +402,9 @@
       tl.fromTo("#end", { opacity: 0 }, { opacity: 1, duration: 0.3 }, E);
       tl.fromTo("#end .big", { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(2.2)" }, E + 0.1);
       tl.fromTo("#end .dis", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, E + 0.6);
+      tl.fromTo("#end .pres", { y: 300, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, E + 0.2);
+      tl.fromTo("#end .url", { scale: 0.4, opacity: 0, xPercent: -50, x: 0 }, { scale: 1, opacity: 1, xPercent: -50, duration: 0.45, ease: "back.out(2.5)" }, E + 0.8);
+      tl.to(["#avatar", "#site"], { opacity: 0, duration: 0.2 }, E);
       tl.fromTo("#end .logo", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, E + 0.9);
 
       window.__timelines = window.__timelines || {};
