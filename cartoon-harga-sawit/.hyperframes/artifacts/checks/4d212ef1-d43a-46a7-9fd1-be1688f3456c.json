@@ -1,0 +1,2498 @@
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 381 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/claude-video/cartoon-harga-sawit/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split coherent scenes or layers into separate .html files under compositions/, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": false,
+    "errorCount": 2,
+    "warningCount": 29,
+    "infoCount": 24,
+    "findings": [
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 18.667,
+        "selector": "#bpalm > text:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 252.61,
+          "top": 271.29,
+          "right": 376.95,
+          "bottom": 339.84,
+          "width": 124.34,
+          "height": 68.55
+        },
+        "containerSelector": "#bd5 > span:nth-of-type(1)",
+        "text": "SAWIT",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 252.61,
+          "y": 271.29,
+          "width": 124.34,
+          "height": 68.55
+        },
+        "firstSeen": 17.798,
+        "lastSeen": 21.303,
+        "occurrences": 15,
+        "heldMs": 3505.0000000000027,
+        "times": [
+          17.798,
+          18.067,
+          18.337,
+          18.607,
+          18.667,
+          18.876,
+          19.146,
+          19.416,
+          19.685,
+          19.955,
+          20.225,
+          20.494,
+          20.764,
+          21.034,
+          21.303
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 33.978,
+        "selector": "#sc7 > g:nth-of-type(2) > text:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 707.05,
+          "top": 447.55,
+          "right": 823.39,
+          "bottom": 516.1,
+          "width": 116.34,
+          "height": 68.55
+        },
+        "containerSelector": "#adn",
+        "text": "MPOB",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 707.05,
+          "y": 447.55,
+          "width": 116.34,
+          "height": 68.55
+        },
+        "firstSeen": 33.978,
+        "lastSeen": 34.517,
+        "occurrences": 2,
+        "heldMs": 539.0000000000015,
+        "times": [
+          33.978,
+          34.517
+        ]
+      },
+      {
+        "code": "rotation_pivot_drift",
+        "severity": "warning",
+        "time": 45.333,
+        "selector": "#p-armL",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -411,
+          "y": -287,
+          "width": 57,
+          "height": 166
+        },
+        "rect": {
+          "left": -411,
+          "top": -287,
+          "right": -354,
+          "bottom": -121,
+          "width": 57,
+          "height": 166
+        },
+        "message": "Rotating element's bounding-box center drifts 1040px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
+        "fixHint": "The bounding-box center should stay fixed while the element spins; check its transformOrigin/svgOrigin so rotation pivots about the element's own center rather than a point in a coordinate space it was resized out of.",
+        "firstSeen": 45.333,
+        "lastSeen": 45.333,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          45.333
+        ]
+      },
+      {
+        "selector": "span.t1",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 253,
+          "y": 270.34,
+          "width": 574,
+          "height": 147
+        },
+        "time": 2.667,
+        "rect": {
+          "left": 253,
+          "top": 270.34,
+          "right": 827,
+          "bottom": 417.34,
+          "width": 574,
+          "height": 147
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Kenapa harga",
+        "message": "<span> \"Kenapa harga\" is outside the safe area: YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.667,
+        "lastSeen": 2.667,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          2.667
+        ]
+      },
+      {
+        "selector": "#a-body > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 237.62,
+          "y": -231.98,
+          "width": 104.76,
+          "height": 70
+        },
+        "time": 2.667,
+        "rect": {
+          "left": 237.62,
+          "top": -231.98,
+          "right": 342.38,
+          "bottom": -161.98,
+          "width": 104.76,
+          "height": 70
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "FCPO",
+        "message": "<text> \"FCPO\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.667,
+        "lastSeen": 45.333,
+        "occurrences": 9,
+        "heldMs": 0,
+        "times": [
+          2.667,
+          8,
+          13.333,
+          18.667,
+          24,
+          29.333,
+          34.667,
+          40,
+          45.333
+        ]
+      },
+      {
+        "selector": "#tag",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 97,
+          "y": 161,
+          "width": 378.22,
+          "height": 55
+        },
+        "time": 8,
+        "rect": {
+          "left": 97,
+          "top": 161,
+          "right": 475.22,
+          "bottom": 216,
+          "width": 378.22,
+          "height": 55
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "FCPO 101 · PENDIDIKAN",
+        "message": "<div> \"FCPO 101 · PENDIDIKAN\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 8,
+        "lastSeen": 40,
+        "occurrences": 7,
+        "heldMs": 0,
+        "times": [
+          8,
+          13.333,
+          18.667,
+          24,
+          29.333,
+          34.667,
+          40
+        ]
+      },
+      {
+        "selector": "#bd3 > b:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 141.17,
+          "y": 274,
+          "width": 19.66,
+          "height": 80
+        },
+        "time": 8,
+        "rect": {
+          "left": 141.17,
+          "top": 274,
+          "right": 160.83,
+          "bottom": 354,
+          "width": 19.66,
+          "height": 80
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "1",
+        "message": "<b> \"1\" is outside the safe area: YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 8,
+        "lastSeen": 8,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          8
+        ]
+      },
+      {
+        "selector": "#bd3 > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 235,
+          "y": 277,
+          "width": 125.36,
+          "height": 74
+        },
+        "time": 8,
+        "rect": {
+          "left": 235,
+          "top": 277,
+          "right": 360.36,
+          "bottom": 351,
+          "width": 125.36,
+          "height": 74
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Cuaca",
+        "message": "<span> \"Cuaca\" is outside the safe area: YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 8,
+        "lastSeen": 8,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          8
+        ]
+      },
+      {
+        "selector": "#c6",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 340.55,
+          "y": 1481,
+          "width": 398.9,
+          "height": 86
+        },
+        "time": 8,
+        "rect": {
+          "left": 340.55,
+          "top": 1481,
+          "right": 739.45,
+          "bottom": 1567,
+          "width": 398.9,
+          "height": 86
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "hari ni, Kemarau",
+        "message": "<div> \"hari ni, Kemarau\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 8,
+        "lastSeen": 8,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          8
+        ]
+      },
+      {
+        "selector": "#bd4 > b:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 137.94,
+          "y": 274,
+          "width": 26.11,
+          "height": 80
+        },
+        "time": 13.333,
+        "rect": {
+          "left": 137.94,
+          "top": 274,
+          "right": 164.05,
+          "bottom": 354,
+          "width": 26.11,
+          "height": 80
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "2",
+        "message": "<b> \"2\" is outside the safe area: YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 13.333,
+        "lastSeen": 13.333,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          13.333
+        ]
+      },
+      {
+        "selector": "#bd4 > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 235,
+          "y": 277,
+          "width": 163.86,
+          "height": 74
+        },
+        "time": 13.333,
+        "rect": {
+          "left": 235,
+          "top": 277,
+          "right": 398.86,
+          "bottom": 351,
+          "width": 163.86,
+          "height": 74
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Eksport",
+        "message": "<span> \"Eksport\" is outside the safe area: YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 13.333,
+        "lastSeen": 13.333,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          13.333
+        ]
+      },
+      {
+        "selector": "#c10",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 252.25,
+          "y": 1481,
+          "width": 575.48,
+          "height": 86
+        },
+        "time": 13.333,
+        "rect": {
+          "left": 252.25,
+          "top": 1481,
+          "right": 827.73,
+          "bottom": 1567,
+          "width": 575.48,
+          "height": 86
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Berapa banyak kita jual",
+        "message": "<div> \"Berapa banyak kita jual\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 13.333,
+        "lastSeen": 13.333,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          13.333
+        ]
+      },
+      {
+        "selector": "#bpalm > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 252.61,
+          "y": 271.29,
+          "width": 124.34,
+          "height": 68.55
+        },
+        "time": 18.667,
+        "rect": {
+          "left": 252.61,
+          "top": 271.29,
+          "right": 376.95,
+          "bottom": 339.84,
+          "width": 124.34,
+          "height": 68.55
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "SAWIT",
+        "message": "<text> \"SAWIT\" is outside the safe area: YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 18.667,
+        "lastSeen": 18.667,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          18.667
+        ]
+      },
+      {
+        "selector": "#bsoy > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 713.54,
+          "y": 271.29,
+          "width": 103.37,
+          "height": 68.55
+        },
+        "time": 18.667,
+        "rect": {
+          "left": 713.54,
+          "top": 271.29,
+          "right": 816.91,
+          "bottom": 339.84,
+          "width": 103.37,
+          "height": 68.55
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "SOYA",
+        "message": "<text> \"SOYA\" is outside the safe area: YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 18.667,
+        "lastSeen": 18.667,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          18.667
+        ]
+      },
+      {
+        "selector": "#bd5 > b:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 138.05,
+          "y": 274,
+          "width": 25.9,
+          "height": 80
+        },
+        "time": 18.667,
+        "rect": {
+          "left": 138.05,
+          "top": 274,
+          "right": 163.95,
+          "bottom": 354,
+          "width": 25.9,
+          "height": 80
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "3",
+        "message": "<b> \"3\" is outside the safe area: YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 18.667,
+        "lastSeen": 18.667,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          18.667
+        ]
+      },
+      {
+        "selector": "#bd5 > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 235,
+          "y": 277,
+          "width": 259.63,
+          "height": 74
+        },
+        "time": 18.667,
+        "rect": {
+          "left": 235,
+          "top": 277,
+          "right": 494.63,
+          "bottom": 351,
+          "width": 259.63,
+          "height": 74
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Minyak soya",
+        "message": "<span> \"Minyak soya\" is outside the safe area: YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 18.667,
+        "lastSeen": 18.667,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          18.667
+        ]
+      },
+      {
+        "selector": "#c14",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 194.69,
+          "y": 1481,
+          "width": 690.62,
+          "height": 86
+        },
+        "time": 18.667,
+        "rect": {
+          "left": 194.69,
+          "top": 1481,
+          "right": 885.31,
+          "bottom": 1567,
+          "width": 690.62,
+          "height": 86
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Ketiga, minyak kacang . soya",
+        "message": "<div> \"Ketiga, minyak kacang . soya\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 18.667,
+        "lastSeen": 18.667,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          18.667
+        ]
+      },
+      {
+        "selector": "#bd6 > b:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 135.94,
+          "y": 274,
+          "width": 30.11,
+          "height": 80
+        },
+        "time": 24,
+        "rect": {
+          "left": 135.94,
+          "top": 274,
+          "right": 166.05,
+          "bottom": 354,
+          "width": 30.11,
+          "height": 80
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "4",
+        "message": "<b> \"4\" is outside the safe area: YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 24,
+        "lastSeen": 24,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          24
+        ]
+      },
+      {
+        "selector": "#bd6 > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 235,
+          "y": 277,
+          "width": 151.03,
+          "height": 74
+        },
+        "time": 24,
+        "rect": {
+          "left": 235,
+          "top": 277,
+          "right": 386.03,
+          "bottom": 351,
+          "width": 151.03,
+          "height": 74
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Ringgit",
+        "message": "<span> \"Ringgit\" is outside the safe area: YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 24,
+        "lastSeen": 24,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          24
+        ]
+      },
+      {
+        "selector": "#c17",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 328.47,
+          "y": 1481,
+          "width": 423.05,
+          "height": 86
+        },
+        "time": 24,
+        "rect": {
+          "left": 328.47,
+          "top": 1481,
+          "right": 751.52,
+          "bottom": 1567,
+          "width": 423.05,
+          "height": 86
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Keempat, . ringgit",
+        "message": "<div> \"Keempat, . ringgit\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 24,
+        "lastSeen": 24,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          24
+        ]
+      },
+      {
+        "selector": "#bd7 > b:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 137.94,
+          "y": 274,
+          "width": 26.11,
+          "height": 80
+        },
+        "time": 29.333,
+        "rect": {
+          "left": 137.94,
+          "top": 274,
+          "right": 164.05,
+          "bottom": 354,
+          "width": 26.11,
+          "height": 80
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "5",
+        "message": "<b> \"5\" is outside the safe area: YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 29.333,
+        "lastSeen": 34.667,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          29.333,
+          34.667
+        ]
+      },
+      {
+        "selector": "#bd7 > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 235,
+          "y": 277,
+          "width": 517.97,
+          "height": 74
+        },
+        "time": 29.333,
+        "rect": {
+          "left": 235,
+          "top": 277,
+          "right": 752.97,
+          "bottom": 351,
+          "width": 517.97,
+          "height": 74
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Stok MPOB · setiap bulan",
+        "message": "<span> \"Stok MPOB · setiap bulan\" is outside the safe area: YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 29.333,
+        "lastSeen": 34.667,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          29.333,
+          34.667
+        ]
+      },
+      {
+        "selector": "#c21",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 327.42,
+          "y": 1481,
+          "width": 425.16,
+          "height": 86
+        },
+        "time": 29.333,
+        "rect": {
+          "left": 327.42,
+          "top": 1481,
+          "right": 752.58,
+          "bottom": 1567,
+          "width": 425.16,
+          "height": 86
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Dan setiap bulan,",
+        "message": "<div> \"Dan setiap bulan,\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 29.333,
+        "lastSeen": 29.333,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          29.333
+        ]
+      },
+      {
+        "selector": "#c24",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 169.98,
+          "y": 1481,
+          "width": 740.02,
+          "height": 86
+        },
+        "time": 34.667,
+        "rect": {
+          "left": 169.98,
+          "top": 1481,
+          "right": 910,
+          "bottom": 1567,
+          "width": 740.02,
+          "height": 86
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "turun, pasaran terus bereaksi.",
+        "message": "<div> \"turun, pasaran terus bereaksi.\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 34.667,
+        "lastSeen": 34.667,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          34.667
+        ]
+      },
+      {
+        "selector": "#paper > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 299.11,
+          "y": -72.31,
+          "width": 451.72,
+          "height": 144.35
+        },
+        "time": 40,
+        "rect": {
+          "left": 299.11,
+          "top": -72.31,
+          "right": 750.83,
+          "bottom": 72.04,
+          "width": 451.72,
+          "height": 144.35
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "BERITA SAWIT",
+        "message": "<text> \"BERITA SAWIT\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 40,
+        "lastSeen": 40,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          40
+        ]
+      },
+      {
+        "selector": "#bd9 > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 141,
+          "y": 277,
+          "width": 469.86,
+          "height": 74
+        },
+        "time": 40,
+        "rect": {
+          "left": 141,
+          "top": 277,
+          "right": 610.86,
+          "bottom": 351,
+          "width": 469.86,
+          "height": 74
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Baca beritanya sendiri",
+        "message": "<span> \"Baca beritanya sendiri\" is outside the safe area: YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 40,
+        "lastSeen": 40,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          40
+        ]
+      },
+      {
+        "selector": "#c27",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 259.59,
+          "y": 1481,
+          "width": 560.8,
+          "height": 86
+        },
+        "time": 40,
+        "rect": {
+          "left": 259.59,
+          "top": 1481,
+          "right": 820.39,
+          "bottom": 1567,
+          "width": 560.8,
+          "height": 86
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Hahaha... Group tu ikut",
+        "message": "<div> \"Hahaha... Group tu ikut\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 40,
+        "lastSeen": 40,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          40
+        ]
+      },
+      {
+        "selector": "div.dis",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 158.84,
+          "y": 718,
+          "width": 762.3,
+          "height": 122
+        },
+        "time": 45.333,
+        "rect": {
+          "left": 158.84,
+          "top": 718,
+          "right": 921.14,
+          "bottom": 840,
+          "width": 762.3,
+          "height": 122
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Pendidikan sahaja, bukan cadangan beli atau jual",
+        "message": "<div> \"Pendidikan sahaja, bukan cadangan beli atau jual\" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 45.333,
+        "lastSeen": 45.333,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          45.333
+        ]
+      },
+      {
+        "selector": "#logo > i:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 89.73,
+          "y": 138,
+          "width": 42.52,
+          "height": 42
+        },
+        "time": 45.333,
+        "rect": {
+          "left": 89.73,
+          "top": 138,
+          "right": 132.25,
+          "bottom": 180,
+          "width": 42.52,
+          "height": 42
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "FET",
+        "message": "<i> \"FET\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 45.333,
+        "lastSeen": 45.333,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          45.333
+        ]
+      },
+      {
+        "selector": "#logo > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 152,
+          "y": 127,
+          "width": 264.75,
+          "height": 45
+        },
+        "time": 45.333,
+        "rect": {
+          "left": 152,
+          "top": 127,
+          "right": 416.75,
+          "bottom": 172,
+          "width": 264.75,
+          "height": 45
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Futures Elite Traders",
+        "message": "<span> \"Futures Elite Traders\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 45.333,
+        "lastSeen": 45.333,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          45.333
+        ]
+      },
+      {
+        "selector": "#logo > span:nth-of-type(1) > small:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 152,
+          "y": 159,
+          "width": 179.42,
+          "height": 28
+        },
+        "time": 45.333,
+        "rect": {
+          "left": 152,
+          "top": 159,
+          "right": 331.42,
+          "bottom": 187,
+          "width": 179.42,
+          "height": 28
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "FCPO · PENDIDIKAN",
+        "message": "<small> \"FCPO · PENDIDIKAN\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 45.333,
+        "lastSeen": 45.333,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          45.333
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 2.667,
+        "selector": "#a-body > text:nth-of-type(1)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 237.62,
+          "top": -231.98,
+          "right": 342.38,
+          "bottom": -161.98,
+          "width": 104.76,
+          "height": 70
+        },
+        "containerSelector": "#root",
+        "text": "FCPO",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "top": 231.98
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 237.62,
+          "y": -231.98,
+          "width": 104.76,
+          "height": 70
+        },
+        "firstSeen": 2.667,
+        "lastSeen": 45.333,
+        "occurrences": 9,
+        "heldMs": 0,
+        "times": [
+          2.667,
+          8,
+          13.333,
+          18.667,
+          24,
+          29.333,
+          34.667,
+          40,
+          45.333
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 8,
+        "selector": "#sc3",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 79.77,
+          "top": 91.12,
+          "right": 1000.23,
+          "bottom": 992,
+          "width": 920.47,
+          "height": 900.88
+        },
+        "containerSelector": "#card > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 78,
+          "top": 238,
+          "right": 1002,
+          "bottom": 992,
+          "width": 924,
+          "height": 754
+        },
+        "overflow": {
+          "top": 146.88
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 79.77,
+          "y": 91.12,
+          "width": 920.47,
+          "height": 900.88
+        },
+        "firstSeen": 8,
+        "lastSeen": 8,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          8
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 8.36,
+        "selector": "#c6",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 559.63,
+          "top": 1481,
+          "right": 739.45,
+          "bottom": 1567,
+          "width": 179.82,
+          "height": 86
+        },
+        "containerSelector": "#c7",
+        "text": "Kemarau hari ni,",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 559.63,
+          "y": 1481,
+          "width": 179.82,
+          "height": 86
+        },
+        "firstSeen": 8.36,
+        "lastSeen": 8.36,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          8.36
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 8.36,
+        "selector": "#c6 > i:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 340.55,
+          "top": 1481,
+          "right": 559.63,
+          "bottom": 1567,
+          "width": 219.08,
+          "height": 86
+        },
+        "containerSelector": "#c7",
+        "text": "Kemarau",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 340.55,
+          "y": 1481,
+          "width": 219.08,
+          "height": 86
+        },
+        "firstSeen": 8.36,
+        "lastSeen": 8.36,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          8.36
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 13.333,
+        "selector": "#sc4",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -101.97,
+          "top": 238,
+          "right": 1000.23,
+          "bottom": 992,
+          "width": 1102.2,
+          "height": 754
+        },
+        "containerSelector": "#card > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 78,
+          "top": 238,
+          "right": 1002,
+          "bottom": 992,
+          "width": 924,
+          "height": 754
+        },
+        "overflow": {
+          "left": 179.97
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -101.97,
+          "y": 238,
+          "width": 1102.2,
+          "height": 754
+        },
+        "firstSeen": 13.333,
+        "lastSeen": 13.333,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          13.333
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 16.449,
+        "selector": "#c12",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 232.78,
+          "top": 1481,
+          "right": 847.2,
+          "bottom": 1567,
+          "width": 614.42,
+          "height": 86
+        },
+        "containerSelector": "#c13",
+        "text": "datanya keluar beberapa",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 232.78,
+          "y": 1481,
+          "width": 614.42,
+          "height": 86
+        },
+        "firstSeen": 16.449,
+        "lastSeen": 16.449,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          16.449
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 18.667,
+        "selector": "#bpalm > text:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 252.61,
+          "top": 271.29,
+          "right": 376.95,
+          "bottom": 339.84,
+          "width": 124.35,
+          "height": 68.55
+        },
+        "containerSelector": "#bd5 > span:nth-of-type(1)",
+        "text": "SAWIT",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 48
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 252.61,
+          "y": 271.29,
+          "width": 124.35,
+          "height": 68.55
+        },
+        "firstSeen": 18.667,
+        "lastSeen": 18.667,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          18.667
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 18.667,
+        "selector": "#sc5",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 79.77,
+          "top": -16.6,
+          "right": 1000.23,
+          "bottom": 992,
+          "width": 920.47,
+          "height": 1008.6
+        },
+        "containerSelector": "#card > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 78,
+          "top": 238,
+          "right": 1002,
+          "bottom": 992,
+          "width": 924,
+          "height": 754
+        },
+        "overflow": {
+          "top": 254.6
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 79.77,
+          "y": -16.6,
+          "width": 920.47,
+          "height": 1008.6
+        },
+        "firstSeen": 18.667,
+        "lastSeen": 18.667,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          18.667
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 21.034,
+        "selector": "#bsoy > text:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 446.31,
+          "top": 271.29,
+          "right": 549.68,
+          "bottom": 339.84,
+          "width": 103.37,
+          "height": 68.55
+        },
+        "containerSelector": "#bd5 > span:nth-of-type(1)",
+        "text": "SOYA",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 446.31,
+          "y": 271.29,
+          "width": 103.37,
+          "height": 68.55
+        },
+        "firstSeen": 21.034,
+        "lastSeen": 21.034,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          21.034
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 21.034,
+        "selector": "#c15",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 315.31,
+          "top": 1481,
+          "right": 764.69,
+          "bottom": 1567,
+          "width": 449.38,
+          "height": 86
+        },
+        "containerSelector": "#c16",
+        "text": "Kalau soya murah,",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 315.31,
+          "y": 1481,
+          "width": 449.38,
+          "height": 86
+        },
+        "firstSeen": 21.034,
+        "lastSeen": 21.034,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          21.034
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 21.034,
+        "selector": "#c15 > i:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 464.84,
+          "top": 1481,
+          "right": 581.22,
+          "bottom": 1567,
+          "width": 116.38,
+          "height": 86
+        },
+        "containerSelector": "#c16",
+        "text": "soya",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 464.84,
+          "y": 1481,
+          "width": 116.38,
+          "height": 86
+        },
+        "firstSeen": 21.034,
+        "lastSeen": 21.034,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          21.034
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 21.034,
+        "selector": "#c15 > i:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 592.03,
+          "top": 1481,
+          "right": 751.56,
+          "bottom": 1567,
+          "width": 159.53,
+          "height": 86
+        },
+        "containerSelector": "#c16",
+        "text": "murah",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 592.03,
+          "y": 1481,
+          "width": 159.53,
+          "height": 86
+        },
+        "firstSeen": 21.034,
+        "lastSeen": 21.034,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          21.034
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 24,
+        "selector": "#sc6",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 79.77,
+          "top": -26.39,
+          "right": 1000.23,
+          "bottom": 992,
+          "width": 920.47,
+          "height": 1018.39
+        },
+        "containerSelector": "#card > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 78,
+          "top": 238,
+          "right": 1002,
+          "bottom": 992,
+          "width": 924,
+          "height": 754
+        },
+        "overflow": {
+          "top": 264.39
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 79.77,
+          "y": -26.39,
+          "width": 920.47,
+          "height": 1018.39
+        },
+        "firstSeen": 24,
+        "lastSeen": 24,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          24
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 24.27,
+        "selector": "#c17",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 328.47,
+          "top": 1481,
+          "right": 751.52,
+          "bottom": 1567,
+          "width": 423.05,
+          "height": 86
+        },
+        "containerSelector": "#c18 > i:nth-of-type(1)",
+        "text": "Keempat, ringgit.",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 328.47,
+          "y": 1481,
+          "width": 423.05,
+          "height": 86
+        },
+        "firstSeen": 24.27,
+        "lastSeen": 24.27,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          24.27
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 24.27,
+        "selector": "#c17 > i:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 572.06,
+          "top": 1481,
+          "right": 738.66,
+          "bottom": 1567,
+          "width": 166.6,
+          "height": 86
+        },
+        "containerSelector": "#c18",
+        "text": "ringgit",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 572.06,
+          "y": 1481,
+          "width": 166.6,
+          "height": 86
+        },
+        "firstSeen": 24.27,
+        "lastSeen": 24.27,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          24.27
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 28.315,
+        "selector": "#c20",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 314.38,
+          "top": 1481,
+          "right": 765.61,
+          "bottom": 1567,
+          "width": 451.23,
+          "height": 86
+        },
+        "containerSelector": "#c21",
+        "text": "pada pembeli luar.",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 314.38,
+          "y": 1481,
+          "width": 451.23,
+          "height": 86
+        },
+        "firstSeen": 28.315,
+        "lastSeen": 28.315,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          28.315
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 29.333,
+        "selector": "#sc7",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 79.77,
+          "top": 238,
+          "right": 1000.23,
+          "bottom": 1076.28,
+          "width": 920.47,
+          "height": 838.28
+        },
+        "containerSelector": "#card > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 78,
+          "top": 238,
+          "right": 1002,
+          "bottom": 992,
+          "width": 924,
+          "height": 754
+        },
+        "overflow": {
+          "bottom": 84.28
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 79.77,
+          "y": 238,
+          "width": 920.47,
+          "height": 838.28
+        },
+        "firstSeen": 29.333,
+        "lastSeen": 34.667,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          29.333,
+          34.667
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 31.281,
+        "selector": "#c22",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 351.61,
+          "top": 1481,
+          "right": 738.7,
+          "bottom": 1567,
+          "width": 387.09,
+          "height": 86
+        },
+        "containerSelector": "#c23",
+        "text": "MPOB umumkan stok sawit",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 351.61,
+          "y": 1481,
+          "width": 387.09,
+          "height": 86
+        },
+        "firstSeen": 31.281,
+        "lastSeen": 31.281,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          31.281
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 31.281,
+        "selector": "#c22 > i:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 205.8,
+          "top": 1481,
+          "right": 351.61,
+          "bottom": 1567,
+          "width": 145.81,
+          "height": 86
+        },
+        "containerSelector": "#c23",
+        "text": "MPOB",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 205.8,
+          "y": 1481,
+          "width": 145.81,
+          "height": 86
+        },
+        "firstSeen": 31.281,
+        "lastSeen": 31.281,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          31.281
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 31.281,
+        "selector": "#c22 > i:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 618.48,
+          "top": 1481,
+          "right": 727.89,
+          "bottom": 1567,
+          "width": 109.41,
+          "height": 86
+        },
+        "containerSelector": "#c23",
+        "text": "stok",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 618.48,
+          "y": 1481,
+          "width": 109.41,
+          "height": 86
+        },
+        "firstSeen": 31.281,
+        "lastSeen": 31.281,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          31.281
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 31.281,
+        "selector": "#c22 > i:nth-of-type(3)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 738.7,
+          "top": 1481,
+          "right": 874.2,
+          "bottom": 1567,
+          "width": 135.5,
+          "height": 86
+        },
+        "containerSelector": "#c23",
+        "text": "sawit",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 738.7,
+          "y": 1481,
+          "width": 135.5,
+          "height": 86
+        },
+        "firstSeen": 31.281,
+        "lastSeen": 31.281,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          31.281
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 40,
+        "selector": "#paper > text:nth-of-type(1)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 299.11,
+          "top": -72.31,
+          "right": 750.83,
+          "bottom": 72.04,
+          "width": 451.72,
+          "height": 144.35
+        },
+        "containerSelector": "#root",
+        "text": "BERITA SAWIT",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "top": 72.31
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 299.11,
+          "y": -72.31,
+          "width": 451.72,
+          "height": 144.35
+        },
+        "firstSeen": 40,
+        "lastSeen": 40,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          40
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 40,
+        "selector": "#sc9",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 79.77,
+          "top": -91.06,
+          "right": 1000.23,
+          "bottom": 992,
+          "width": 920.47,
+          "height": 1083.06
+        },
+        "containerSelector": "#card > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 78,
+          "top": 238,
+          "right": 1002,
+          "bottom": 992,
+          "width": 924,
+          "height": 754
+        },
+        "overflow": {
+          "top": 329.06
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 79.77,
+          "y": -91.06,
+          "width": 920.47,
+          "height": 1083.06
+        },
+        "firstSeen": 40,
+        "lastSeen": 40,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          40
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 41.528,
+        "selector": "#c28",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 427.03,
+          "top": 1481,
+          "right": 802.72,
+          "bottom": 1567,
+          "width": 375.69,
+          "height": 86
+        },
+        "containerSelector": "#c29",
+        "text": "berita. Kau kena baca",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 427.03,
+          "y": 1481,
+          "width": 375.69,
+          "height": 86
+        },
+        "firstSeen": 41.528,
+        "lastSeen": 41.528,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          41.528
+        ]
+      }
+    ],
+    "duration": 48,
+    "samples": [
+      2.667,
+      8,
+      13.333,
+      18.667,
+      24,
+      29.333,
+      34.667,
+      40,
+      45.333
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 55,
+    "truncated": false
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.14:1; WCAG AA requires 3:1.",
+        "text": "▼",
+        "fg": "rgb(217,162,31)",
+        "bg": "rgb(255,246,227)",
+        "ratio": 2.14,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(181,135,26)",
+        "large": true,
+        "selector": "#adn",
+        "dataAttributes": {
+          "data-svg-origin": "830 215"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 839.7003784179688,
+          "y": 439.42572021484375,
+          "width": 45.4320068359375,
+          "height": 116.47247314453125
+        },
+        "time": 34.667,
+        "times": [
+          34.667
+        ]
+      }
+    ],
+    "enabled": true,
+    "samples": [
+      2.667,
+      13.333,
+      24,
+      34.667,
+      45.333
+    ],
+    "checked": 27,
+    "passed": 26
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 6,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"FCPO\" (1 word) is on screen 0.27 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "FCPO",
+        "selector": "#a-body > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 237.62,
+          "y": 274,
+          "width": 104.75999999999999,
+          "height": 70
+        },
+        "time": 0,
+        "words": 1,
+        "seconds": 0.27,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 0,
+            "opacity": 1,
+            "heightPx": 70
+          },
+          {
+            "time": 0.125,
+            "opacity": 1,
+            "heightPx": 70
+          },
+          {
+            "time": 0.25,
+            "opacity": 1,
+            "heightPx": 70
+          },
+          {
+            "time": 0.375,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 0.5,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 0.625,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Kenapa harga sawit tak\" (4 words) is on screen 1.00 s (±0.01 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Kenapa harga sawit tak",
+        "selector": "#c0",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 251.65,
+          "y": 1480.2,
+          "width": 576.7,
+          "height": 86.27999999999997
+        },
+        "time": 0.641,
+        "words": 4,
+        "seconds": 1,
+        "floorSeconds": 1.275,
+        "measured": [
+          {
+            "time": 0.375,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 0.5,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 0.625,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 0.75,
+            "opacity": 1,
+            "heightPx": 86
+          },
+          {
+            "time": 0.875,
+            "opacity": 1,
+            "heightPx": 86
+          },
+          {
+            "time": 1,
+            "opacity": 1,
+            "heightPx": 86
+          },
+          {
+            "time": 1.125,
+            "opacity": 1,
+            "heightPx": 86
+          },
+          {
+            "time": 1.25,
+            "opacity": 1,
+            "heightPx": 86
+          },
+          {
+            "time": 1.375,
+            "opacity": 1,
+            "heightPx": 86
+          },
+          {
+            "time": 1.5,
+            "opacity": 1,
+            "heightPx": 86
+          },
+          {
+            "time": 1.625,
+            "opacity": 1,
+            "heightPx": 86
+          },
+          {
+            "time": 1.75,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 1.875,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 2,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"pernah duduk diam?\" (3 words) is on screen 0.83 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "pernah duduk diam?",
+        "selector": "#c1",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 288.47,
+          "y": 1480.2,
+          "width": 503.03999999999996,
+          "height": 86.27999999999997
+        },
+        "time": 1.641,
+        "words": 3,
+        "seconds": 0.828,
+        "floorSeconds": 1.05,
+        "measured": [
+          {
+            "time": 1.375,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 1.5,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 1.625,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 1.75,
+            "opacity": 1,
+            "heightPx": 86
+          },
+          {
+            "time": 1.875,
+            "opacity": 1,
+            "heightPx": 86
+          },
+          {
+            "time": 2,
+            "opacity": 1,
+            "heightPx": 86
+          },
+          {
+            "time": 2.125,
+            "opacity": 1,
+            "heightPx": 86
+          },
+          {
+            "time": 2.25,
+            "opacity": 1,
+            "heightPx": 86
+          },
+          {
+            "time": 2.375,
+            "opacity": 1,
+            "heightPx": 86
+          },
+          {
+            "time": 2.5,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 2.625,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 2.75,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"kenapa harga sawit naik\" (4 words) is on screen 1.07 s (±0.01 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "kenapa harga sawit naik",
+        "selector": "#c3",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 238.66,
+          "y": 1478.59,
+          "width": 602.68,
+          "height": 86.8599999999999
+        },
+        "time": 3.57,
+        "words": 4,
+        "seconds": 1.07,
+        "floorSeconds": 1.275,
+        "measured": [
+          {
+            "time": 3.25,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 3.375,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 3.5,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 3.625,
+            "opacity": 1,
+            "heightPx": 87
+          },
+          {
+            "time": 3.75,
+            "opacity": 1,
+            "heightPx": 86
+          },
+          {
+            "time": 3.875,
+            "opacity": 1,
+            "heightPx": 86
+          },
+          {
+            "time": 4,
+            "opacity": 1,
+            "heightPx": 86
+          },
+          {
+            "time": 4.25,
+            "opacity": 1,
+            "heightPx": 86
+          },
+          {
+            "time": 4.375,
+            "opacity": 1,
+            "heightPx": 86
+          },
+          {
+            "time": 4.5,
+            "opacity": 1,
+            "heightPx": 86
+          },
+          {
+            "time": 4.625,
+            "opacity": 1,
+            "heightPx": 86
+          },
+          {
+            "time": 4.75,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 4.875,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 5,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"turun tiap hari?\" (3 words) is on screen 0.77 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "turun tiap hari?",
+        "selector": "#c4",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 348.12,
+          "y": 1480.2,
+          "width": 383.75,
+          "height": 86.27999999999997
+        },
+        "time": 4.641,
+        "words": 3,
+        "seconds": 0.766,
+        "floorSeconds": 1.05,
+        "measured": [
+          {
+            "time": 4.375,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 4.5,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 4.625,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 4.75,
+            "opacity": 1,
+            "heightPx": 86
+          },
+          {
+            "time": 4.875,
+            "opacity": 1,
+            "heightPx": 86
+          },
+          {
+            "time": 5,
+            "opacity": 1,
+            "heightPx": 86
+          },
+          {
+            "time": 5.125,
+            "opacity": 1,
+            "heightPx": 86
+          },
+          {
+            "time": 5.25,
+            "opacity": 1,
+            "heightPx": 86
+          },
+          {
+            "time": 5.375,
+            "opacity": 0.87,
+            "heightPx": 86
+          },
+          {
+            "time": 5.5,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 5.625,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 5.75,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 3 text elements stay under it for 0.5 s or more, the smallest \"FCPO · PENDIDIKAN\" at 18 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "FCPO · PENDIDIKAN",
+        "selector": "#logo > span:nth-of-type(1) > small:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 147.37,
+          "y": 159,
+          "width": 179.42,
+          "height": 28
+        },
+        "time": 44.375,
+        "times": [
+          35.875,
+          44.375,
+          44.375
+        ],
+        "fontPx": 18,
+        "floorPx": 28,
+        "seconds": 3.625,
+        "elements": [
+          {
+            "selector": "#logo > span:nth-of-type(1) > small:nth-of-type(1)",
+            "text": "FCPO · PENDIDIKAN",
+            "fontPx": 18,
+            "time": 44.375,
+            "seconds": 3.625
+          },
+          {
+            "selector": "#sc8 > text:nth-of-type(3)",
+            "text": "256 ahli · sedang menaip…",
+            "fontPx": 25.46,
+            "time": 35.875,
+            "seconds": 2.375
+          },
+          {
+            "selector": "#logo > i:nth-of-type(1)",
+            "text": "FET",
+            "fontPx": 26,
+            "time": 44.375,
+            "seconds": 3.625
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 384
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

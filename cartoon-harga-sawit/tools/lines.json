@@ -1,0 +1,52 @@
+[
+ {
+  "id": "l00",
+  "who": "aiman",
+  "text": "Kenapa harga sawit tak pernah duduk diam?",
+  "mood": "asking, like opening a story"
+ },
+ {
+  "id": "l01",
+  "who": "aiman",
+  "text": "Pak Mat, kenapa harga sawit naik turun tiap hari?",
+  "mood": "confused and curious"
+ },
+ {
+  "id": "l02",
+  "who": "pakmat",
+  "text": "Pertama, cuaca. Kemarau hari ni, buah kurang beberapa bulan lagi.",
+  "mood": "pointing at his oil palm estate"
+ },
+ {
+  "id": "l03",
+  "who": "pakmat",
+  "text": "Kedua, eksport. Berapa banyak kita jual ke luar negara, datanya keluar beberapa kali sebulan."
+ },
+ {
+  "id": "l04",
+  "who": "pakmat",
+  "text": "Ketiga, minyak kacang soya. Kalau soya murah, pembeli boleh tukar."
+ },
+ {
+  "id": "l05",
+  "who": "pakmat",
+  "text": "Keempat, ringgit. Ringgit lemah, sawit kita nampak murah pada pembeli luar."
+ },
+ {
+  "id": "l06",
+  "who": "pakmat",
+  "text": "Dan setiap bulan, MPOB umumkan stok sawit Malaysia. Stok naik atau turun, pasaran terus bereaksi."
+ },
+ {
+  "id": "l07",
+  "who": "aiman",
+  "text": "Jadi... bukan sebab group WhatsApp?",
+  "mood": "scratching his head, a bit sheepish and funny"
+ },
+ {
+  "id": "l08",
+  "who": "pakmat",
+  "text": "Hahaha... Group tu ikut berita. Kau kena baca beritanya sendiri.",
+  "mood": "starting with a warm little laugh"
+ }
+]
