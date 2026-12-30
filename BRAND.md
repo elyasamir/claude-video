@@ -9,3 +9,4 @@
 4. Pendidikan sahaja: tiada cadangan beli atau jual, dan tiada janji untung.
 5. Sorok nama dan kod klien dengan blur atau kotak kosong.
 6. Morning brief: tiada label sentimen sendiri, dan tiada seksyen MPOB jika tiada data baharu.
+7. Penutup video: tiada kad teaser "Seterusnya" (episod akan datang). Cukup follow + tradersawit.com.

@@ -24,7 +24,7 @@ Semua angka dipetik dengan sebutan sumber. Pendidikan sahaja, bukan cadangan bel
 | 07 | 38–46s | Purata oversubscribe 41.5 kali. Tapi buang 4 IPO yang lebih 100 kali, purata tinggal 15.6 kali je. |
 | 08 | 46–53s | Saham data centre yang naik awal tahun pun dah betulkan harga separuh tahun kedua, walaupun masih atas harga IPO. |
 | 09 | 53–59s | Pengajaran: jangan tengok purata je. Baca prospektus, faham bisnes, faham risiko. |
-| 10 | 59–65s | Follow untuk siri IPO seterusnya: apa beza pasaran MAIN, ACE dan LEAP? Info lanjut di tradersawit.com. |
+| 10 | 59–65s | Follow untuk lebih banyak video IPO. Info lanjut di tradersawit.com. |
 
 Fakta: purata kenaikan 14.5% (MAIN + ACE, setakat 22 Dis 2026) vs FBM KLCI −9.2%; Kee Ming +368.4%;
 Industri +45.4%, Teknologi +37.8%; oversubscription 2H2026 41.5x (15.6x tanpa 4 IPO >100x).
