@@ -7,5 +7,5 @@
 - `storyboard/` storyboard, dibina dengan `build.py` dan `tools/shots.cjs`
 - `3d/` model dan babak three.js: `node render.cjs <folder> 1080 1920 1 s01 s02 ...`
 
-Status: storyboard siap, menunggu kelulusan sebelum animasi penuh.
+Status: video siap di `renders/macam-mana-klcc-dibangunkan.mp4`.
 Kredit wajib: "At Launch" Kevin MacLeod (incompetech.com), CC BY 4.0.
