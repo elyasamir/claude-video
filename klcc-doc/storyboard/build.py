@@ -1,0 +1,25 @@
+import json,html
+S=[("s01","0:00","Kuda dan bayang menara","Kamera rendah di tepi trek, ikut kuda berlari. Bayang KLCC timbul dalam cahaya pagi.","Derap kuda, angin"),
+("s02","0:05","Padang lumba, 1896","Pandangan udara. Kamera turun perlahan ke trek, grandstand dan rumah sekeliling.","Burung, lagu perlahan"),
+("s03","0:15","14,000 penonton","Grandstand penuh. Kuda melintas laju depan kamera.","Sorakan, loceng"),
+("s04","0:21","Perlumbaan terakhir","Senja. Seekor kuda lalu depan grandstand kosong. Papan tanda jadi fokus.","Angin, sorakan hilang"),
+("s05","0:28","Bintang lapan bucu","Dua segi empat berpusing dan bertindih, lapan bulatan masuk, jadi lantai menara.","Klik halus tiap bentuk"),
+("s06","0:39","Batu kapur yang reput","Tanah dibelah. Gua menyala di bawah menara merah, menara beralih 60 m.","Dentuman rendah, batu retak"),
+("s07","0:51","500 lori setiap malam","Kamera melintas atas lubang. Lori naik bertali arus di bawah lampu.","Enjin lori, hon undur"),
+("s08","0:57","Lebih 100 meter ke bawah","Kamera jatuh ikut cerucuk sampai hujung, kemudian konkrit penuhkan lapik.","Pam konkrit, degup"),
+("s09","1:08","Jepun lawan Korea","Tingkat naik laju, merah lawan biru. Kamera terbang naik antara dua menara.","Dram masuk, kren"),
+("s10","1:20","Konkrit gagal","Semua beku. Lampu merah, satu tingkat pecah, kemudian dibina semula.","Lagu terputus, siren"),
+("s11","1:27","Jambatan 750 tan","Dari bawah. Jambatan naik perlahan dengan kabel dan masuk ke tempatnya.","Kabel tegang, lagu naik"),
+("s12","1:38","Puncak, 452 meter","Kamera keluar dari awan. Puncak menara Korea siap dulu.","Lagu paling kuat"),
+("s13","1:47","Tertinggi di dunia","Tingkat menyala satu per satu dari bawah ke puncak. Tulisan 1998 hingga 2004.","Lampu berdetap"),
+("s14","1:53","Kuda di Taman KLCC","Hari ini. Kuda cahaya berlari di taman, kemudian hilang jadi debu emas.","Derap kuda balik semula"),
+("end","2:03","Kad penutup","Muka Elyas dan tradersawit.com. Kredit lagu kecil di bawah.","Lagu mengecil")]
+vo={x["id"]:x["say"] for x in json.load(open("../tools/script.json"))}
+T={"s01":("Dulu, kat sini","kuda berlumba"),"s02":("1896","Jalan Ampang"),"s03":("14,000+","penonton sehari"),"s04":("Ogos 1992",""),"s05":("Bintang","lapan bucu"),"s06":("Alih ±60 m",""),"s07":("Mac 1993","500 lori semalam"),"s08":("100+ meter","ke dalam bumi"),"s09":("Siapa dulu?","Jepun lawan Korea"),"s10":("Gagal.","Robohkan satu tingkat"),"s11":("750 tan","tingkat 41 dan 42"),"s12":("452 m","Mac 1996"),"s13":("Tertinggi di dunia","1998 hingga 2004"),"s14":("Tanah yang sama","")}
+c=""
+for i,(k,t,n,v,s) in enumerate(S,1):
+    if k=="end": p='<div class="p e"><img class=pr src=../assets/img/presenter.png><b>tradersawit.com</b><small>Lagu: Kevin MacLeod (incompetech.com), CC BY 4.0</small></div>'
+    else:
+        a,b=T[k]; p=f'<div class=p><img class=bg src=panel/{k}.jpg><i class=u>tradersawit.com</i><img class=av src=../assets/img/avatar.png><div class="t {k}"><b>{a}</b>{f"<span>{b}</span>" if b else ""}</div></div>'
+    c+=f'<section>{p}<h3><em>{i}</em>{n}<time>{t}</time></h3><p class=vo>{html.escape(vo.get(k,"Tiada suara, lagu sahaja."))}</p><p><b>Gerakan</b> {v}</p><p><b>Bunyi</b> {s}</p></section>'
+open("storyboard.html","w").write(f'''<!doctype html><meta charset=utf-8><style>*{{box-sizing:border-box}}body{{margin:0;width:2000px;background:#0d131a;color:#e9e4d8;font:19px/1.4 "DejaVu Sans",Arial;padding:52px}}h1{{font-size:56px;margin:0}}header p{{font-size:23px;color:#b9b3a4;margin:8px 0 34px}}main{{display:grid;grid-template-columns:repeat(5,1fr);gap:40px 28px}}.p{{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#111c28}}.bg{{width:100%;height:100%;object-fit:cover}}.u{{position:absolute;top:18px;left:16px;background:#000a;border-radius:20px;padding:4px 12px;font:600 15px Arial;color:#ffd58a}}.av{{position:absolute;top:12px;right:14px;width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid #ffd58a}}.t{{position:absolute;left:0;right:0;bottom:0;padding:70px 18px 24px;background:linear-gradient(transparent,#000c)}}.t b{{display:block;font-size:37px;line-height:1.08;color:#fff}}.t span{{font-size:22px;color:#ffd58a}}.u,.av{{z-index:2}}.t.s14{{bottom:auto;top:0;padding:88px 18px 70px;background:linear-gradient(#0009,transparent)}}h3{{display:flex;align-items:center;gap:10px;font-size:21px;margin:14px 0 6px;line-height:1.2}}h3 em{{font-style:normal;background:#e0a040;color:#111;border-radius:6px;padding:2px 9px}}time{{margin-left:auto;color:#8fb7cf;font-weight:400}}p{{margin:6px 0;color:#c3beb2;font-size:17px}}.vo{{color:#fff;font-size:18px}}p b{{color:#e0a040}}.e{{display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(#23405a,#0b1520)}}.pr{{width:78%}}.e>b{{font-size:32px;color:#ffd58a;margin-top:18px}}.e small{{position:absolute;bottom:20px;font-size:13px;color:#a9b4bd;text-align:center;padding:0 20px}}</style><header><h1>Macam Mana KLCC Dibangunkan</h1><p>Storyboard animasi 3D. 9:16, 2 minit 8 saat, 14 babak dan kad penutup. Semua gambar ialah render 3D sebenar dengan color grade.</p></header><main>{c}</main>''')
