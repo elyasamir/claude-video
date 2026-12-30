@@ -13,8 +13,8 @@ export class Grade{
    float lin(float d){float q=d*2.-1.;return 2.*n*f/(f+n-q*(f-n));}
    float coc(vec2 u){float d=lin(texture2D(z,u).x);return clamp(abs(d-foc)/d*amt,0.,14.);}
    vec3 S(vec2 u){vec3 c=texture2D(t,u).rgb;return vec3(c.r>=0.?min(c.r,10.):0.,c.g>=0.?min(c.g,10.):0.,c.b>=0.?min(c.b,10.):0.);}
-   void main(){float c=coc(v);vec4 s=vec4(S(v),1.);
-   for(int i=1;i<48;i++){float a=float(i)*2.39996,r=sqrt(float(i)/48.)*14.;vec2 u=v+vec2(cos(a),sin(a))*r*px;
+   void main(){if(amt<=0.){gl_FragColor=vec4(S(v),1.);return;}float c=coc(v);vec4 s=vec4(S(v),1.);
+   for(int i=1;i<30;i++){float a=float(i)*2.39996,r=sqrt(float(i)/30.)*14.;vec2 u=v+vec2(cos(a),sin(a))*r*px;
     float k=max(c,0.)>=r?1.:0.;float cs=coc(u);float w=(cs>=r||k>.5)?step(r,max(min(cs,c+2.),0.)):0.;s+=vec4(S(u),1.)*w;}
    gl_FragColor=vec4(s.rgb/s.a,1.);}`,{t:{},z:{},px:{value:px},n:{value:1},f:{value:1},foc:{value:1},amt:{value:0}});
   this.mB=mk(`uniform sampler2D t;uniform vec2 d;uniform float th;void main(){vec3 s=vec3(0.);float W=0.;

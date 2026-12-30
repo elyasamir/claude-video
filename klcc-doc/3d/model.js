@@ -13,7 +13,7 @@ export function plan(R=23.1,arcs=true,n=192){const a=R/Math.SQRT2,p=[];
   if(arcs)for(let k=0;k<8;k++){const ct=(k+.5)*Math.PI/4,d=a/Math.cos(Math.PI/8),q=R*.185,dt=t-ct,b=d*Math.cos(dt),D=b*b-d*d+q*q;if(D>0&&b>0)r=Math.max(r,b+Math.sqrt(D));}
   p.push(new T.Vector2(r*Math.cos(t),r*Math.sin(t)));}return p;}
 export const ext=(pts,h)=>{const g=new T.ExtrudeGeometry(new T.Shape(pts),{depth:h,bevelEnabled:false});g.rotateX(-Math.PI/2);return g;};
-const sb=f=>f<60?1:f<73?.89:f<82?.76:f<85?.6:.44;
+export const sb=f=>f<60?1:f<73?.89:f<82?.76:f<85?.6:.44;
 export function tower(prog=FL,{lit=0,clad=8,spire=1,crane=0,accent=0xffffff,bustle=1,coreUp=3}={}){
  const G=new T.Group(),steel=M(0xc9d0d6,.27,.92),conc=M(0x9b958b,.92),gl=M(0x1d2b36,.16,.75,lit?{emissive:0xffc67a,emissiveIntensity:lit}:{});
  const slab=ext(plan(23.6),1.15),glass=ext(plan(22.3),FH),core=new T.BoxGeometry(23,FH,23);core.translate(0,FH/2,0);
@@ -25,10 +25,10 @@ export function tower(prog=FL,{lit=0,clad=8,spire=1,crane=0,accent=0xffffff,bust
  inst(slab,conc,n-cl,put(cl,FH-1.15));inst(core,conc,Math.max(0,n-cl+(prog<FL?coreUp:0)),(i,m)=>{const s=sb(Math.min(cl+i,87));m.makeScale(s,1,s).setPosition(0,(cl+i)*FH,0);});
  const cg=new T.CylinderGeometry(1.2,1.2,FH,10);cg.translate(0,FH/2,0);
  inst(cg,conc,(n-cl)*16,(i,m)=>{const f=cl+(i/16|0),t=(i%16+.5)/16*Math.PI*2,s=sb(f);m.makeTranslation(Math.cos(t)*19.6*s,f*FH,Math.sin(t)*19.6*s);});
- if(prog>=FL&&spire){const y=FL*FH;[[9.4,7.6,9],[7,4.6,9],[4.2,2.2,8]].reduce((h,[a,b,k])=>{G.add(cyl(b,a,k,steel,0,h+k/2,0,16));return h+k;},y);
+ if(prog>=FL&&spire){const y=FL*FH,B=G,S=new T.Group();B.add(S);B.userData.spire=S;{const G=S;[[9.4,7.6,9],[7,4.6,9],[4.2,2.2,8]].reduce((h,[a,b,k])=>{G.add(cyl(b,a,k,steel,0,h+k/2,0,16));return h+k;},y);
   G.add(cyl(.5,1.9,38,steel,0,y+45,0,12));for(let i=0;i<7;i++)G.add(mesh(new T.TorusGeometry(2.6-i*.24,.38,8,24).rotateX(Math.PI/2),steel,0,y+29+i*2.6,0));
   G.add(mesh(new T.SphereGeometry(2.1,20,14),steel,0,y+51,0));G.add(cyl(.12,.45,18,steel,0,y+73,0,8));
-  if(lit){const e=M(0xffffff,.4,0,{emissive:0xfff1d0,emissiveIntensity:lit*2.2});for(const[r,h]of[[9.6,.8],[7.2,9.6],[4.4,18.6]])G.add(cyl(r,r,.7,e,0,y+h,0,24));}}
+  if(lit){const e=M(0xffffff,.4,0,{emissive:0xfff1d0,emissiveIntensity:lit*2.2});for(const[r,h]of[[9.6,.8],[7.2,9.6],[4.4,18.6]])G.add(cyl(r,r,.7,e,0,y+h,0,24));}}}
  if(bustle){const b=new T.Group(),k=Math.min(44,cl),s=.5;const g2=ext(plan(23.6,true),1.15),g3=ext(plan(22.3),FH);const A=(g,m,dy)=>{if(k<1)return;const I=new T.InstancedMesh(g,m,k);for(let i=0;i<k;i++)I.setMatrixAt(i,m4.makeScale(s,1,s).setPosition(0,i*FH+dy,0));I.castShadow=I.receiveShadow=true;I.frustumCulled=false;b.add(I);};A(g2,steel,FH-1.15);A(g3,gl,0);b.position.set(bustle*8,0,27);G.add(b);}
  if(crane&&prog<FL){for(const[x,z,r]of[[14,-10,.5],[-13,10,2.7]]){const c=craneM(accent);c.position.set(x,n*FH,z);c.rotation.y=r*crane;G.add(c);}}
  return G;}
@@ -63,3 +63,19 @@ export function grandstand(){const G=new T.Group(),w=M(0xe6dcc6,.85),r=M(0x8a3b2
 export function house(r=0x8c4a33){const G=new T.Group();G.add(box(13,4,10,M(0xe9e0cc,.9),0,3.2,0));for(let x=-6;x<=6;x+=4)for(const z of[-6,6])G.add(cyl(.2,.2,5,M(0xf4eee0),x,2.5,z,6));const c=mesh(new T.ConeGeometry(11.5,5,4),M(r,.85),0,7.7,0);c.rotation.y=.785;G.add(c);return G;}
 export function truck(c=0xd98a1f,load=1){const G=new T.Group(),b=M(c,.5,.2),k=M(0x15171a,.9);G.add(box(2.3,2,2.5,b,2.9,1.9,0),box(.1,.9,2.1,M(0x26323b,.2,.5),4.06,2.3,0),box(5,1.5,2.5,b,-1,1.9,0));if(load)G.add(mesh(new T.SphereGeometry(1.3,12,8).scale(1.7,.6,.85),M(0x6e4a30,1),-1,2.6,0));for(const x of[2.8,-.6,-2.3])for(const z of[-1.1,1.1]){const w=cyl(.52,.52,.4,k,x,.52,z,14);w.rotation.x=Math.PI/2;G.add(w);}
  const l=M(0xffffff,.3,0,{emissive:0xffe3b0,emissiveIntensity:9});G.add(box(.1,.3,.4,l,4.1,1.3,.8),box(.1,.3,.4,l,4.1,1.3,-.8),box(.1,.25,.3,M(0xff0000,.4,0,{emissive:0xff1a08,emissiveIntensity:6}),-3.52,1.4,.9),box(.1,.25,.3,M(0xff0000,.4,0,{emissive:0xff1a08,emissiveIntensity:6}),-3.52,1.4,-.9));return G;}
+
+// Menara yang boleh membesar: set(p) dengan p = bilangan tingkat
+export function towerDyn({clad=8,accent=0xffffff,bustle=1}={}){const G=new T.Group(),steel=M(0xc9d0d6,.27,.92),conc=M(0x9b958b,.92),gl=M(0x1d2b36,.16,.75),a=new T.Matrix4();
+ const mk=(g,mt,n,f)=>{const I=new T.InstancedMesh(g,mt,n);if(f)for(let i=0;i<n;i++){f(i,a);I.setMatrixAt(i,a);}I.castShadow=I.receiveShadow=true;I.frustumCulled=false;G.add(I);return I;},put=k=>(i,q)=>{const s=sb(i);q.makeScale(s,1,s).setPosition(0,i*FH+k,0);};
+ const slab=ext(plan(23.6),1.15),glass=ext(plan(22.3),FH),core=new T.BoxGeometry(23,FH,23);core.translate(0,FH/2,0);const cg=new T.CylinderGeometry(1.2,1.2,FH,10);cg.translate(0,FH/2,0);
+ const S=mk(slab,steel,88,put(FH-1.15)),L=mk(glass,gl,88,put(0)),C=mk(slab,conc,12),K=mk(core,conc,14),P=mk(cg,conc,12*16);const b=new T.Group();b.position.set(bustle*8,0,27);G.add(b);
+ const bs=(g,mt,dy)=>{const I=new T.InstancedMesh(g,mt,44);for(let i=0;i<44;i++)I.setMatrixAt(i,a.makeScale(.5,1,.5).setPosition(0,i*FH+dy,0));I.castShadow=I.receiveShadow=true;I.frustumCulled=false;b.add(I);return I;},B1=bs(slab,steel,FH-1.15),B2=bs(glass,gl,0);
+ const cr=[[14,-10,.5],[-13,10,2.7]].map(([x,z,ry])=>{const c=craneM(accent);c.position.set(x,0,z);c.userData.r=ry;G.add(c);return c;});const band=[0,1].map(()=>{const o=mesh(ext(plan(24.6),1.6),M(accent,.5,0,{emissive:accent,emissiveIntensity:.75}));o.castShadow=false;G.add(o);return o;});let last=-1;
+ G.userData.set=(p,t=0)=>{const n=Math.floor(p),cl=Math.max(0,n-clad),c=n-cl;S.count=L.count=cl;B1.count=B2.count=Math.min(44,cl);if(n!==last){last=n;C.count=c;K.count=c+1;P.count=c*16;for(let i=0;i<c;i++){put(FH-1.15)(cl+i,a);C.setMatrixAt(i,a);const s=sb(cl+i);for(let k=0;k<16;k++){const q=(k+.5)/16*Math.PI*2;P.setMatrixAt(i*16+k,a.makeTranslation(Math.cos(q)*19.6*s,(cl+i)*FH,Math.sin(q)*19.6*s));}}for(let i=0;i<=c;i++){put(0)(cl+i,a);K.setMatrixAt(i,a);}for(const o of[C,K,P])o.instanceMatrix.needsUpdate=true;}
+  cr.forEach((q,i)=>{q.position.y=p*FH;q.rotation.y=q.userData.r+Math.sin(t*.7+i*2)*.9;});band.forEach((o,i)=>{o.position.y=(cl-1-i*1.6)*FH;o.visible=cl>4;});};return G;}
+// Kuda beranimasi: 16 pose dibakar, warna ikut bulu dan jersi
+const PO=[];const bake=(c,s,ph)=>{const G=horse(ph,c,s);G.updateMatrixWorld(true);const P=[],N=[],C=[],v=new T.Vector3(),nm=new T.Matrix3();G.traverse(o=>{if(!o.isMesh)return;const g=o.geometry.toNonIndexed(),p=g.attributes.position,n=g.attributes.normal,k=o.material.color;nm.getNormalMatrix(o.matrixWorld);for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(o.matrixWorld);P.push(v.x,v.y,v.z);v.fromBufferAttribute(n,i).applyMatrix3(nm).normalize();N.push(v.x,v.y,v.z);C.push(k.r,k.g,k.b);}});return[P,N,C].map(a=>new T.Float32BufferAttribute(a,3));};
+export const COAT=[0x5a3520,0x33211a,0x7d4a28,0x8d8176,0x241815,0x6b3c22],SILK=[0xc23a2c,0xf0c231,0x2c5c9c,0xeeeeea,0x2f7a4d,0xd9772b];
+export function runner(i=0,mat){if(!PO.length)for(let k=0;k<16;k++)PO.push(bake(COAT[0],SILK[0],k/16*Math.PI*2));const C=bake(COAT[i%6],SILK[i%6],0)[2];const gs=PO.map(([P,N])=>{const g=new T.BufferGeometry();g.setAttribute('position',P);g.setAttribute('normal',N);g.setAttribute('color',C);return g;});
+ const o=mesh(gs[0],mat||new T.MeshStandardMaterial({vertexColors:true,roughness:.55}));if(mat)o.castShadow=false;o.frustumCulled=false;o.userData.pose=c=>{o.geometry=gs[((Math.floor((c%1+1)*16))%16)];};return o;}
+export const bob=(G,t,f)=>{for(const o of G.children){const A=o.instanceMatrix.array;o.userData.y??=Float32Array.from({length:o.count},(_,i)=>A[i*16+13]);for(let i=0;i<o.count;i++)A[i*16+13]=o.userData.y[i]+Math.max(0,Math.sin(t*(5+i%5*.7)+i*1.9))*f;o.instanceMatrix.needsUpdate=true;}};
