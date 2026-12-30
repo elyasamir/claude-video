@@ -1,0 +1,377 @@
+{
+  "version": 1,
+  "historyId": "b15a6b60-9c8f-4928-837c-e7fedf1ae938",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "AGENTS.md": {
+      "hash": "268ff46777938da818baa92a718571785e9acf2cef2d3ffbacbb93483dcba37a",
+      "content": "/root/.cache/hyperframes/history/b15a6b60-9c8f-4928-837c-e7fedf1ae938/blobs/26/268ff46777938da818baa92a718571785e9acf2cef2d3ffbacbb93483dcba37a"
+    },
+    "CLAUDE.md": {
+      "hash": "268ff46777938da818baa92a718571785e9acf2cef2d3ffbacbb93483dcba37a",
+      "content": "/root/.cache/hyperframes/history/b15a6b60-9c8f-4928-837c-e7fedf1ae938/blobs/26/268ff46777938da818baa92a718571785e9acf2cef2d3ffbacbb93483dcba37a"
+    },
+    "assets/img/avatar.png": {
+      "hash": "4b80b127348c1f6fc046c7b2d48ecb35aa21cb53f87127312c66a51354b8de10",
+      "content": "/root/.cache/hyperframes/history/b15a6b60-9c8f-4928-837c-e7fedf1ae938/blobs/4b/4b80b127348c1f6fc046c7b2d48ecb35aa21cb53f87127312c66a51354b8de10"
+    },
+    "assets/sfx/blip.wav": {
+      "hash": "1c84a0cde147e502457805fbd53845f20a627507e8a990cbe08249b45b476c65",
+      "content": "/root/.cache/hyperframes/history/b15a6b60-9c8f-4928-837c-e7fedf1ae938/blobs/1c/1c84a0cde147e502457805fbd53845f20a627507e8a990cbe08249b45b476c65"
+    },
+    "assets/sfx/click.wav": {
+      "hash": "c45d354b0a85f3f9317c991a3b1860694414ce61b2c70ce3b49c47c5f29c596e",
+      "content": "/root/.cache/hyperframes/history/b15a6b60-9c8f-4928-837c-e7fedf1ae938/blobs/c4/c45d354b0a85f3f9317c991a3b1860694414ce61b2c70ce3b49c47c5f29c596e"
+    },
+    "assets/sfx/ding.wav": {
+      "hash": "c27219a33f2228d07c92f7195059a3d7f95cc47f4c078bd2b997a9bc6e5e9dc2",
+      "content": "/root/.cache/hyperframes/history/b15a6b60-9c8f-4928-837c-e7fedf1ae938/blobs/c2/c27219a33f2228d07c92f7195059a3d7f95cc47f4c078bd2b997a9bc6e5e9dc2"
+    },
+    "assets/sfx/hit.wav": {
+      "hash": "08feafa609132b8096dce70a123c688ae8999923791034ed5f74fad9e47c5591",
+      "content": "/root/.cache/hyperframes/history/b15a6b60-9c8f-4928-837c-e7fedf1ae938/blobs/08/08feafa609132b8096dce70a123c688ae8999923791034ed5f74fad9e47c5591"
+    },
+    "assets/sfx/impact.wav": {
+      "hash": "c8296b85771ec94c3543a286a1dcde8e8f926b54023fe51af073673ffa2bab42",
+      "content": "/root/.cache/hyperframes/history/b15a6b60-9c8f-4928-837c-e7fedf1ae938/blobs/c8/c8296b85771ec94c3543a286a1dcde8e8f926b54023fe51af073673ffa2bab42"
+    },
+    "assets/sfx/pop.wav": {
+      "hash": "9d4fb4347dbdae224b2a51bdddf1dba71bf3334d6689c878efc2a31684056992",
+      "content": "/root/.cache/hyperframes/history/b15a6b60-9c8f-4928-837c-e7fedf1ae938/blobs/9d/9d4fb4347dbdae224b2a51bdddf1dba71bf3334d6689c878efc2a31684056992"
+    },
+    "assets/sfx/sting.wav": {
+      "hash": "b5a403791791772ee6e4373c0d20593d38abd651e93e6455af732f3e485ac8b4",
+      "content": "/root/.cache/hyperframes/history/b15a6b60-9c8f-4928-837c-e7fedf1ae938/blobs/b5/b5a403791791772ee6e4373c0d20593d38abd651e93e6455af732f3e485ac8b4"
+    },
+    "assets/sfx/swipe.wav": {
+      "hash": "d98f0cc420a8ac3419b8e3b50ad578c5b3a94bbe19975dc9f7b3604725e2c1ff",
+      "content": "/root/.cache/hyperframes/history/b15a6b60-9c8f-4928-837c-e7fedf1ae938/blobs/d9/d98f0cc420a8ac3419b8e3b50ad578c5b3a94bbe19975dc9f7b3604725e2c1ff"
+    },
+    "assets/sfx/whoosh.wav": {
+      "hash": "adaa2498443b0302618610ca8af7c01f09c4fa24b514687404b6dce4f7aa5351",
+      "content": "/root/.cache/hyperframes/history/b15a6b60-9c8f-4928-837c-e7fedf1ae938/blobs/ad/adaa2498443b0302618610ca8af7c01f09c4fa24b514687404b6dce4f7aa5351"
+    },
+    "hyperframes.json": {
+      "hash": "53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50",
+      "content": "/root/.cache/hyperframes/history/b15a6b60-9c8f-4928-837c-e7fedf1ae938/blobs/53/53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50"
+    },
+    "index.html": {
+      "hash": "09396e5f96d676007a2c451f8a4a151735a16f7b9bf7ced63522002f9d275fc5",
+      "content": "/root/.cache/hyperframes/history/b15a6b60-9c8f-4928-837c-e7fedf1ae938/blobs/09/09396e5f96d676007a2c451f8a4a151735a16f7b9bf7ced63522002f9d275fc5"
+    },
+    "meta.json": {
+      "hash": "903d4d99be1cd6831259c75743774276907afcf725aa584f5b7743feda65fe83",
+      "content": "/root/.cache/hyperframes/history/b15a6b60-9c8f-4928-837c-e7fedf1ae938/blobs/90/903d4d99be1cd6831259c75743774276907afcf725aa584f5b7743feda65fe83"
+    },
+    "package.json": {
+      "hash": "392f3f48ca84fd66ea07949301bd13aae250237b78394f63cf60ab57e06d62c1",
+      "content": "/root/.cache/hyperframes/history/b15a6b60-9c8f-4928-837c-e7fedf1ae938/blobs/39/392f3f48ca84fd66ea07949301bd13aae250237b78394f63cf60ab57e06d62c1"
+    },
+    "tools/base.css": {
+      "hash": "436aa9d62cf982ea9530d15a5cc35a5b0c59b8e6b7e1210c898b665e5c4093e8",
+      "content": "/root/.cache/hyperframes/history/b15a6b60-9c8f-4928-837c-e7fedf1ae938/blobs/43/436aa9d62cf982ea9530d15a5cc35a5b0c59b8e6b7e1210c898b665e5c4093e8"
+    },
+    "tools/body.html": {
+      "hash": "8ca63a9a0c9a1c0c3bc9b9701ec9017699ce67533b6b2414abd6c89ae9d1b29c",
+      "content": "/root/.cache/hyperframes/history/b15a6b60-9c8f-4928-837c-e7fedf1ae938/blobs/8c/8ca63a9a0c9a1c0c3bc9b9701ec9017699ce67533b6b2414abd6c89ae9d1b29c"
+    },
+    "tools/build.py": {
+      "hash": "26d91f49b1a35269442a65a9c44ef6cd1ac39126ba33b9d3ec0c7f2dc58b1d6d",
+      "content": "/root/.cache/hyperframes/history/b15a6b60-9c8f-4928-837c-e7fedf1ae938/blobs/26/26d91f49b1a35269442a65a9c44ef6cd1ac39126ba33b9d3ec0c7f2dc58b1d6d"
+    },
+    "tools/extra.css": {
+      "hash": "e350bad61cefd67f4870f488dabd05712ba6be3c88c2679ee6900e201a353c04",
+      "content": "/root/.cache/hyperframes/history/b15a6b60-9c8f-4928-837c-e7fedf1ae938/blobs/e3/e350bad61cefd67f4870f488dabd05712ba6be3c88c2679ee6900e201a353c04"
+    },
+    "assets/img/presenter.png": {
+      "hash": "41ed011a094f300029d117729614e4bf82db53c97dd13dda6bb2e709f42c4d35",
+      "content": "/root/.cache/hyperframes/history/b15a6b60-9c8f-4928-837c-e7fedf1ae938/blobs/41/41ed011a094f300029d117729614e4bf82db53c97dd13dda6bb2e709f42c4d35"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": {
+      "revision": null,
+      "id": "547bbf81-b430-4aca-9af0-b484581412b4"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "id": "547bbf81-b430-4aca-9af0-b484581412b4",
+        "scope": "project",
+        "report": "/home/user/claude-video/morning-brief-3012/.hyperframes/artifacts/checks/547bbf81-b430-4aca-9af0-b484581412b4.json",
+        "metadata": {
+          "ok": true,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1798592796359,
+        "contentHash": "e795bea0c363d4354fdb62e0368ff037f1305dbc45906a3014075a004f26e6c0",
+        "revision": null,
+        "inputFingerprint": "c2e83b187e00f67b1479979aeb4594b1cb07b4934d5198df2f0b43d018e55aaa",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": {
+      "revision": null,
+      "id": "3dfd39e5-c193-487c-8c29-41c5919cc728-10"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "scope": "full",
+        "id": "3dfd39e5-c193-487c-8c29-41c5919cc728-0",
+        "image": "/home/user/claude-video/morning-brief-3012/.hyperframes/artifacts/snapshots/bcd1c9be-932f-402d-baa9-9925cc5ff43f/frame-00-at-3s.png",
+        "time": 3,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798592808227,
+        "contentHash": "112c9c8c1858426811b4254068fd0efb03da33f3ae9d0721472bffa366ebe98f",
+        "revision": null,
+        "inputFingerprint": "c2e83b187e00f67b1479979aeb4594b1cb07b4934d5198df2f0b43d018e55aaa",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "3dfd39e5-c193-487c-8c29-41c5919cc728-1",
+        "image": "/home/user/claude-video/morning-brief-3012/.hyperframes/artifacts/snapshots/bcd1c9be-932f-402d-baa9-9925cc5ff43f/frame-01-at-6.5s.png",
+        "time": 6.5,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798592808228,
+        "contentHash": "39d6481bf36164de220cf97ce1d70723bf3374e1bdff1ac22944a9ad614c566d",
+        "revision": null,
+        "inputFingerprint": "c2e83b187e00f67b1479979aeb4594b1cb07b4934d5198df2f0b43d018e55aaa",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "3dfd39e5-c193-487c-8c29-41c5919cc728-2",
+        "image": "/home/user/claude-video/morning-brief-3012/.hyperframes/artifacts/snapshots/bcd1c9be-932f-402d-baa9-9925cc5ff43f/frame-02-at-10s.png",
+        "time": 10,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798592808228,
+        "contentHash": "2bd13085b92395a74f261c33b979ccaa3511a6260b7f380dd17ddad2d966cbfd",
+        "revision": null,
+        "inputFingerprint": "c2e83b187e00f67b1479979aeb4594b1cb07b4934d5198df2f0b43d018e55aaa",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "3dfd39e5-c193-487c-8c29-41c5919cc728-3",
+        "image": "/home/user/claude-video/morning-brief-3012/.hyperframes/artifacts/snapshots/bcd1c9be-932f-402d-baa9-9925cc5ff43f/frame-03-at-18.5s.png",
+        "time": 18.5,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798592808228,
+        "contentHash": "dff0d14c0a52d98665bb0442bfb37dbb7850909efe19a361f4d76448783e2792",
+        "revision": null,
+        "inputFingerprint": "c2e83b187e00f67b1479979aeb4594b1cb07b4934d5198df2f0b43d018e55aaa",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "3dfd39e5-c193-487c-8c29-41c5919cc728-4",
+        "image": "/home/user/claude-video/morning-brief-3012/.hyperframes/artifacts/snapshots/bcd1c9be-932f-402d-baa9-9925cc5ff43f/frame-04-at-28s.png",
+        "time": 28,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798592808228,
+        "contentHash": "1b8c777b7a2bb48cfd83f5c5f58209a59d55ad85cc721f2cb2a08efbc8a87d32",
+        "revision": null,
+        "inputFingerprint": "c2e83b187e00f67b1479979aeb4594b1cb07b4934d5198df2f0b43d018e55aaa",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "3dfd39e5-c193-487c-8c29-41c5919cc728-5",
+        "image": "/home/user/claude-video/morning-brief-3012/.hyperframes/artifacts/snapshots/bcd1c9be-932f-402d-baa9-9925cc5ff43f/frame-05-at-36s.png",
+        "time": 36,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798592808228,
+        "contentHash": "af03f33eb24b8f5ad117269435072287010317b1242ea7b872c001a8181f8ad1",
+        "revision": null,
+        "inputFingerprint": "c2e83b187e00f67b1479979aeb4594b1cb07b4934d5198df2f0b43d018e55aaa",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "3dfd39e5-c193-487c-8c29-41c5919cc728-6",
+        "image": "/home/user/claude-video/morning-brief-3012/.hyperframes/artifacts/snapshots/bcd1c9be-932f-402d-baa9-9925cc5ff43f/frame-06-at-40.5s.png",
+        "time": 40.5,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798592808228,
+        "contentHash": "40ffc393a78fc0b2dbb9f698da86c9dbe196f002d5585070bdde3c730e59d0ad",
+        "revision": null,
+        "inputFingerprint": "c2e83b187e00f67b1479979aeb4594b1cb07b4934d5198df2f0b43d018e55aaa",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "3dfd39e5-c193-487c-8c29-41c5919cc728-7",
+        "image": "/home/user/claude-video/morning-brief-3012/.hyperframes/artifacts/snapshots/bcd1c9be-932f-402d-baa9-9925cc5ff43f/frame-07-at-48s.png",
+        "time": 48,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798592808228,
+        "contentHash": "55ecd6da8061f1904c290a654c12fe564c841ba68a5fbeca1964e39a2a392ea1",
+        "revision": null,
+        "inputFingerprint": "c2e83b187e00f67b1479979aeb4594b1cb07b4934d5198df2f0b43d018e55aaa",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "3dfd39e5-c193-487c-8c29-41c5919cc728-8",
+        "image": "/home/user/claude-video/morning-brief-3012/.hyperframes/artifacts/snapshots/bcd1c9be-932f-402d-baa9-9925cc5ff43f/frame-08-at-53s.png",
+        "time": 53,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798592808228,
+        "contentHash": "a8be5ea15910386a8b436347742472b5dac09af7614a48a01bd92d09963d454b",
+        "revision": null,
+        "inputFingerprint": "c2e83b187e00f67b1479979aeb4594b1cb07b4934d5198df2f0b43d018e55aaa",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "3dfd39e5-c193-487c-8c29-41c5919cc728-9",
+        "image": "/home/user/claude-video/morning-brief-3012/.hyperframes/artifacts/snapshots/bcd1c9be-932f-402d-baa9-9925cc5ff43f/frame-09-at-59s.png",
+        "time": 59,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798592808228,
+        "contentHash": "48954ed498a585823d93c5b634d72dac7412008fe3492bac5f77792b8b59c717",
+        "revision": null,
+        "inputFingerprint": "c2e83b187e00f67b1479979aeb4594b1cb07b4934d5198df2f0b43d018e55aaa",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "3dfd39e5-c193-487c-8c29-41c5919cc728-10",
+        "image": "/home/user/claude-video/morning-brief-3012/.hyperframes/artifacts/snapshots/bcd1c9be-932f-402d-baa9-9925cc5ff43f/frame-10-at-61.25s.png",
+        "time": 61.25,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798592808228,
+        "contentHash": "6da97c7d73acf4f5a3f9f5dd60ca2a5c53463c65a4cbe4d9ccd9564e18006f03",
+        "revision": null,
+        "inputFingerprint": "c2e83b187e00f67b1479979aeb4594b1cb07b4934d5198df2f0b43d018e55aaa",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "renders": {
+    "latest": {
+      "id": "b9771029-8b97-4505-849d-f659b3374c40",
+      "completedAt": 1798593011983,
+      "output": "/home/user/claude-video/morning-brief-3012/renders/morning-brief-3012.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
+}
