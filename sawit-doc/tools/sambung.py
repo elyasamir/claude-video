@@ -6,4 +6,4 @@ for k in m:
     _,s,_,q=t[k];assert n==round(m[k]*24),k
     for i in range(q):
         p=f"{D}/{n:05d}.jpg";os.path.lexists(p) and os.remove(p);src=f"{F}/{round(s*24)+i:05d}.jpg";assert os.path.exists(src),src;os.symlink(src,p);n+=1
-print(n,"frame");subprocess.check_call(f"ffmpeg -v error -y -framerate 24 -i {D}/%05d.jpg -c:v libx264 -crf 15 -preset fast -g 24 -pix_fmt yuv420p -movflags +faststart assets/sawit-3d.mp4",shell=True)
+print(n,"frame");subprocess.check_call(f"ffmpeg -v error -y -framerate 24 -i {D}/%05d.jpg -c:v libx264 -crf 19 -preset fast -g 24 -pix_fmt yuv420p -movflags +faststart assets/sawit-3d.mp4",shell=True)
