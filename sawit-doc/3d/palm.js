@@ -10,7 +10,13 @@ function frond(P,Cc,az,el,len,n,col,wd=1,rn=()=>.5){const ca=Math.cos(az),sa=Mat
 const geo=(P,C)=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('color',new T.Float32BufferAttribute(C,3));g.computeVertexNormals();
  const n=g.attributes.normal;for(let i=0;i<n.count;i++){const v=V(n.getX(i),n.getY(i),n.getZ(i));if(v.y<0)v.negate();v.y+=.7;v.normalize();n.setXYZ(i,v.x,v.y,v.z);}return g;};
 export function crownGeo({nf=34,n=22,len=5.6,young=0}={}){K.seed(17);const P=[],C=[];for(let i=0;i<nf;i++){const q=i/nf,el=young?1.25-q*.95:1.42-q*1.75,c=q>.86&&!young?[.42,.36,.14]:[.17+q*.05,.30-q*.03,.075];frond(P,C,i*2.39996,el,len*(young?.75+.25*q:.72+.32*Math.sin(PI*Math.min(1,q+.25))),n,c,1,K.rnd);}return geo(P,C);}
-const LM=()=>new T.MeshStandardMaterial({vertexColors:true,side:2,roughness:.62});
+export const WIND={value:0};
+const LM=()=>{const m=new T.MeshStandardMaterial({vertexColors:true,side:2,roughness:.62});m.onBeforeCompile=o=>{o.uniforms.wt=WIND;o.vertexShader='uniform float wt;\n'+o.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+float wp=0.;
+#ifdef USE_INSTANCING
+wp=instanceMatrix[3].x*.21+instanceMatrix[3].z*.13;
+#endif
+float wr=length(position.xz);transformed.x+=sin(wt*1.5+wp+position.z*.5)*.035*wr;transformed.y+=sin(wt*2.3+wp*1.7+position.x*1.3)*.03*wr;`);};return m;};
 let F;const fruit=()=>{if(F)return F;const P=[],C=[];const s=new T.IcosahedronGeometry(1,0).toNonIndexed().attributes.position;for(let b=0;b<5;b++){const a=b*1.2566+.4;for(let i=0;i<46;i++){const u=i*2.39996,v=1-2*(i+.5)/46,q=Math.sqrt(1-v*v),cx=Math.cos(a)*.62+Math.cos(u)*q*.36,cy=-.35+v*.46,cz=Math.sin(a)*.62+Math.sin(u)*q*.36,k=i%3?[.62,.13,.04]:[.8,.32,.05];for(let j=0;j<s.count;j++){P.push(cx+s.getX(j)*.1,cy+s.getY(j)*.13,cz+s.getZ(j)*.1);C.push(...k);}}}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('color',new T.Float32BufferAttribute(C,3));g.computeVertexNormals();return F=g;};
 // ladang: pos=[[x,y,z]], dekat = perincian penuh, jauh = ringkas
 export function palms(pos,{s=1,hv=.25,young=0,lod=0}={}){const G=new T.Group(),near=lod?0:46,A=pos.map(p=>({p,k:s*(1-hv/2+K.rnd()*hv),r:K.rnd()*6.28,h:young?.5:7.4*(1-hv*.6+K.rnd()*hv*1.2)}));const D=o=>Math.hypot(o.p[0]*1.6,o.p[2]-30);A.sort((a,b)=>D(a)-D(b));const N=A.slice(0,lod?0:Math.min(A.length,150)),Fz=A.slice(N.length);
