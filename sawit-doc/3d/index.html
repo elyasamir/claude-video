@@ -1,0 +1,6 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;background:#000}</style><canvas id=c></canvas><script type=module>
+import * as T from './vendor/three.module.min.js';import{Grade,LOOK}from'./grade.js';import{SHOTS}from'./shots.js';
+let R,G,S;const c=document.getElementById('c');
+window.load=(id,w,h)=>{R=new T.WebGLRenderer({canvas:c,preserveDrawingBuffer:true});R.setSize(w,h);R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.outputColorSpace=T.LinearSRGBColorSpace;G=new Grade(R,w,h);S=SHOTS[id](R);};
+// t = saat dalam babak, n = nombor frame global
+window.frame=(t,n,on=1)=>{S.up(t);const k=Math.exp(-t*8);G.render(S.scene,S.cam,{on,focus:S.focus||S.cam.userData.f,dof:S.dof>=1?S.dof:0,expo:(S.expo||1)*(1+.5*k),frame:n%997,look:{ca:LOOK.ca*(1+3*k)}});return c.toDataURL('image/jpeg',.95);};window.ok=1;</script>
