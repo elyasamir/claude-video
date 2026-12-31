@@ -1,2 +1,4 @@
 renders/raw.mp4
 .hyperframes/
+renders/work-*/
+renders/.*
