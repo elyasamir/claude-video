@@ -15,8 +15,7 @@ C="""0|Pagi tadi, kau mungkin dah *guna sawit.*
 18.96|mutu minyaknya *jatuh dengan cepat.*
 21.22|Sampai kilang, buah
 22.6|*dikukus dengan wap panas.*
-24.42|Buah jadi *lembut,*
-25.36|dan mudah *tanggal dari tandan.*
+24.42|Buah jadi *lembut,* dan mudah *tanggal dari tandan.*
 27.78|Kemudian *diperah.*
 28.9|Keluarlah minyak yang warnanya
 30.8|*merah jingga.*
@@ -41,11 +40,11 @@ C="""0|Pagi tadi, kau mungkin dah *guna sawit.*
 65.55|""".split("\n")
 C=[(float(a)+.3,b) for a,b in(x.split("|") for x in C)]
 # tajuk besar: mula, tamat, besar, kecil, kedudukan
-T=[(.4,4.5,"Kau dah guna","sawit, pagi tadi lagi","t"),(8.5,11.1,"10 hingga 40 kg","berat setandan","t"),(13.1,15.3,"Dituai","bila buah dah masak","t"),(16.4,21.2,"Lawan masa","mutu boleh jatuh cepat","t"),(22.8,27.7,"Dikukus","dengan wap panas","t"),(31,34.3,"Merah jingga","minyak sawit mentah, CPO","t"),(37.1,38.6,"±20%","jadi minyak","t"),(41.5,43.6,"Merah jadi emas","selepas ditapis","t"),(56.7,59.4,"±125 tan","buah sawit untuk 1 kontrak","b")]
+T=[(.4,4.5,"Dah guna sawit","pagi tadi lagi","t"),(8.5,11.1,"10 hingga 40 kg","berat setandan","t"),(13.1,15.3,"Dituai","bila buah dah masak","t"),(16.4,21.2,"Lawan masa","mutu boleh jatuh cepat","t"),(22.8,27.7,"Dikukus","dengan wap panas","t"),(31,34.3,"Merah jingga","minyak sawit mentah, CPO","t"),(37.1,38.6,"±20%","jadi minyak","t"),(41.5,43.6,"Merah jadi emas","selepas ditapis","t"),(56.7,59.4,"±125 tan","buah sawit untuk 1 kontrak","b")]
 g=lambda s:"".join(f"<em>{p}</em>" if i%2 else p for i,p in enumerate(html.escape(s,False).split("*")))
 els="";js=""
 for i,(a,x) in enumerate(C[:-1]):
-    b=C[i+1][0]; els+=f'<div class="cap{" up" if a>999 else ""}" id="c{i}"><span>{g(x)}</span></div>\n'
+    b=C[i+1][0]; els+=f'<div class="cap{" up" if 43.5<a<48.6 else ""}" id="c{i}"><span>{g(x)}</span></div>\n'
     js+=f'tl.fromTo("#c{i}",{{opacity:0,y:16}},{{opacity:1,y:0,duration:.14}},{max(0,a-.05):.2f});tl.set("#c{i}",{{opacity:0}},{b-.05:.2f});\n'
 for i,(a,b,x,y,p) in enumerate(T):
     els+=f'<div class="ti {p}" id="t{i}"><b>{x}</b>{f"<i>{y}</i>" if y else ""}</div>\n'
